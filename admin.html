@@ -44,16 +44,20 @@
             <h2 class="text-2xl font-bold text-brand mb-6 text-center">Bonnets Studio</h2>
             <p class="text-subtle text-center mb-8">Identifiez-vous pour accéder au tableau de bord</p>
 
-            <div class="space-y-4">
-                <input type="password" id="pin-input" maxlength="6"
-                       class="w-full px-4 py-3 rounded-xl border border-stone-600 text-onix text-sm focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent transition-all"
-                       placeholder="Entrez le code PIN">
+            <form id="pin-form" class="space-y-4" novalidate>
+                <div>
+                    <input type="password" id="pin-input" maxlength="6"
+                           class="w-full px-4 py-3 rounded-xl border border-stone-600 text-onix text-sm focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent transition-all"
+                           placeholder="Entrez le code PIN" autocomplete="off" required>
+                    <p id="pin-error" class="text-red-500 text-sm mt-2 hidden" role="alert"></p>
+                </div>
                 <div class="text-center">
-                    <button id="login-btn" class="w-full bg-brand text-white font-bold py-3 px-6 rounded-2xl hover:bg-stone-800/90 transition-all">
-                        Se connecter
+                    <button type="submit" id="login-btn" class="w-full bg-brand text-white font-bold py-3 px-6 rounded-2xl hover:bg-stone-800/90 transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+                        <span id="login-btn-text">Se connecter</span>
+                        <span id="login-btn-loading" class="hidden">Vérification...</span>
                     </button>
                 </div>
-            </div>
+            </form>
 
             <p class="text-xs text-subtle text-center mt-4">Code par défaut : <span class="font-medium text-brand">123456</span></p>
         </div>
@@ -130,24 +134,39 @@
         document.addEventListener('DOMContentLoaded', () => {
             const pinLogin = document.getElementById('pin-login');
             const adminDashboard = document.getElementById('admin-dashboard');
+            const pinForm = document.getElementById('pin-form');
+            const pinInput = document.getElementById('pin-input');
+            const pinError = document.getElementById('pin-error');
+            const loginBtn = document.getElementById('login-btn');
+            const loginBtnText = document.getElementById('login-btn-text');
+            const loginBtnLoading = document.getElementById('login-btn-loading');
             const storedPin = sessionStorage.getItem('admin-pin');
 
-            // If PIN is already set and correct, show dashboard
+            // If PIN is already stored, verify it with the API
             if (storedPin) {
-                checkAdminAccess(storedPin);
+                verifyPinAndLoad(storedPin);
             } else {
                 // Show login, hide dashboard
                 pinLogin.classList.remove('hidden');
                 adminDashboard.classList.add('hidden');
             }
 
-            // Login button
-            document.getElementById('login-btn').addEventListener('click', () => {
-                const pin = document.getElementById('pin-input').value;
-                if (pin) {
-                    sessionStorage.setItem('admin-pin', pin);
-                    checkAdminAccess(pin);
-                }
+            // Login form submit (handles both button click and Enter key)
+            pinForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const pin = pinInput.value.trim();
+                if (!pin) return;
+
+                // Clear previous error
+                pinError.classList.add('hidden');
+                pinError.textContent = '';
+
+                // Show loading state
+                loginBtn.disabled = true;
+                loginBtnText.classList.add('hidden');
+                loginBtnLoading.classList.remove('hidden');
+
+                await verifyPinAndLoad(pin);
             });
 
             // Logout
@@ -155,21 +174,74 @@
                 sessionStorage.removeItem('admin-pin');
                 pinLogin.classList.remove('hidden');
                 adminDashboard.classList.add('hidden');
+                pinInput.value = '';
+            });
+
+            // Clear error on input
+            pinInput.addEventListener('input', () => {
+                pinError.classList.add('hidden');
+                pinError.textContent = '';
             });
         });
 
-        async function checkAdminAccess(pin) {
+        // Verify PIN by calling the API, then load dashboard if successful
+        async function verifyPinAndLoad(pin) {
             const pinLogin = document.getElementById('pin-login');
             const adminDashboard = document.getElementById('admin-dashboard');
             const userDisplay = document.getElementById('user-display');
+            const pinError = document.getElementById('pin-error');
+            const loginBtn = document.getElementById('login-btn');
+            const loginBtnText = document.getElementById('login-btn-text');
+            const loginBtnLoading = document.getElementById('login-btn-loading');
 
-            userDisplay.textContent = 'Connecté';
+            try {
+                // Try /api/orders first (via Netlify redirect), fallback to direct function URL
+                const urls = ['/api/orders', '/.netlify/functions/orders'];
+                let response = null;
+                let data = null;
+                let lastError = null;
 
-            pinLogin.classList.add('hidden');
-            adminDashboard.classList.remove('hidden');
+                for (const url of urls) {
+                    try {
+                        response = await fetch(url + '?' + Date.now(), {
+                            headers: { 'x-admin-pin': pin }
+                        });
+                        data = await response.json();
+                        if (response.ok && data.success) {
+                            break; // Success
+                        }
+                        lastError = data.error || `HTTP ${response.status}`;
+                    } catch (err) {
+                        lastError = err.message;
+                        continue; // Try next URL
+                    }
+                }
 
-            // Load orders
-            await loadOrders();
+                if (!response || !response.ok || !data?.success) {
+                    throw new Error(lastError || 'Code PIN incorrect ou serveur indisponible');
+                }
+
+                // PIN verified - store and show dashboard
+                sessionStorage.setItem('admin-pin', pin);
+                userDisplay.textContent = 'Connecté';
+                pinLogin.classList.add('hidden');
+                adminDashboard.classList.remove('hidden');
+
+                // Load orders
+                await loadOrders();
+            } catch (error) {
+                // Show error on login screen
+                pinError.textContent = error.message;
+                pinError.classList.remove('hidden');
+                pinLogin.classList.remove('hidden');
+                adminDashboard.classList.add('hidden');
+                sessionStorage.removeItem('admin-pin');
+            } finally {
+                // Reset button state
+                loginBtn.disabled = false;
+                loginBtnText.classList.remove('hidden');
+                loginBtnLoading.classList.add('hidden');
+            }
         }
 
         async function loadOrders(statusFilter = '') {
@@ -181,12 +253,21 @@
             if (statusFilter) url += '&status=' + statusFilter;
             if (search) url += '&q=' + encodeURIComponent(search);
 
-            const response = await fetch(url, { headers });
-            const data = await response.json();
+            try {
+                const response = await fetch(url, { headers });
+                const data = await response.json();
 
-            if (data.success) {
-                renderOrders(data.orders);
-                updateSummaryCards(data.orders);
+                if (data.success) {
+                    renderOrders(data.orders);
+                    updateSummaryCards(data.orders);
+                } else if (response.status === 403) {
+                    // PIN expired/invalid - force re-login
+                    sessionStorage.removeItem('admin-pin');
+                    document.getElementById('pin-login').classList.remove('hidden');
+                    document.getElementById('admin-dashboard').classList.add('hidden');
+                }
+            } catch (error) {
+                console.error('Failed to load orders:', error);
             }
         }
 
@@ -287,17 +368,24 @@
 
         async function updateOrderStatus(id, newStatus) {
             const pin = sessionStorage.getItem('admin-pin');
-            const response = await fetch('/api/orders', {
-                method: 'PATCH',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'x-admin-pin': pin || '123456'
-                },
-                body: JSON.stringify({ id, status: newStatus })
-            });
-            const data = await response.json();
-            if (data.success) {
-                loadOrders();
+            try {
+                const response = await fetch('/api/orders', {
+                    method: 'PATCH',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'x-admin-pin': pin || '123456'
+                    },
+                    body: JSON.stringify({ id, status: newStatus })
+                });
+                const data = await response.json();
+                if (data.success) {
+                    loadOrders();
+                } else if (response.status === 403) {
+                    sessionStorage.removeItem('admin-pin');
+                    location.reload();
+                }
+            } catch (error) {
+                console.error('Failed to update status:', error);
             }
         }
 
@@ -305,17 +393,24 @@
             if (!confirm('Êtes-vous sûr de vouloir supprimer cette commande ?')) return;
 
             const pin = sessionStorage.getItem('admin-pin');
-            const response = await fetch('/api/orders', {
-                method: 'PATCH',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'x-admin-pin': pin || '123456'
-                },
-                body: JSON.stringify({ id, action: 'delete' })
-            });
-            const data = await response.json();
-            if (data.success) {
-                loadOrders();
+            try {
+                const response = await fetch('/api/orders', {
+                    method: 'PATCH',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'x-admin-pin': pin || '123456'
+                    },
+                    body: JSON.stringify({ id, action: 'delete' })
+                });
+                const data = await response.json();
+                if (data.success) {
+                    loadOrders();
+                } else if (response.status === 403) {
+                    sessionStorage.removeItem('admin-pin');
+                    location.reload();
+                }
+            } catch (error) {
+                console.error('Failed to delete order:', error);
             }
         }
 
@@ -328,16 +423,25 @@
             if (statusFilter) url += '&status=' + statusFilter;
             if (search) url += '&q=' + encodeURIComponent(search);
 
-            const response = await fetch(url, {
-                headers: { 'x-admin-pin': pin || '123456' }
-            });
-            const blob = await response.blob();
-            const url = window.URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'bonnets-orders-' + new Date().toISOString().split('T')[0] + '.csv';
-            a.click();
-            window.URL.revokeObjectURL(url);
+            try {
+                const response = await fetch(url, {
+                    headers: { 'x-admin-pin': pin || '123456' }
+                });
+                if (response.status === 403) {
+                    sessionStorage.removeItem('admin-pin');
+                    location.reload();
+                    return;
+                }
+                const blob = await response.blob();
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'bonnets-orders-' + new Date().toISOString().split('T')[0] + '.csv';
+                a.click();
+                window.URL.revokeObjectURL(url);
+            } catch (error) {
+                console.error('Export failed:', error);
+            }
         });
 
         // Status tab active state
