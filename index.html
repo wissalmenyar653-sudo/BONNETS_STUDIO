@@ -95,6 +95,12 @@
                         </p>
                     </div>
 
+<!-- Live Delivery Cutoff & Stock Urgency Banner -->
+                    <div id="delivery-banner" class="mt-3 mb-4 rounded-xl bg-amber-50 border-l-4 border-amber-600 p-3 text-sm text-amber-800 flex items-center gap-2">
+                        <span id="banner-text">Commandez avant 16h pour une livraison demain à Casablanca 🚚</span>
+                        <span id="stock-badge" class="px-2 py-1 rounded text-xs font-medium bg-green-100 text-green-800">En stock</span>
+                    </div>
+
                     <!-- Color Selection -->
                     <div>
                         <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-2">Couleur principale : <span id="selected-color-name" class="font-normal text-stone-600">Léopard Brun</span></label>
@@ -131,7 +137,7 @@
                                     <div>
                                         <div class="flex items-center space-x-2">
                                             <span class="font-bold text-stone-900 text-sm">Pack 2 Bonnets</span>
-                                            <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-full">Économie max</span>
+                                            <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-full">Économisez 29 DH</span>
                                         </div>
                                         <span class="block text-xs text-stone-500">Changez de style selon vos envies</span>
                                     </div>
@@ -139,6 +145,22 @@
                                 <div class="text-right">
                                     <div class="text-amber-900 font-extrabold text-lg">169 DH</div>
                                     <div class="text-stone-400 text-xs line-through">189 DH</div>
+                                </div>
+                            </label>
+
+                            <!-- Pack 3 -->
+                            <label onclick="setPack(3)" class="pack-card relative flex items-center justify-between p-4 rounded-2xl border-2 border-amber-600 bg-amber-100 cursor-pointer transition-all">
+                                <div class="flex items-center space-x-3">
+                                    <input type="radio" name="pack" value="3" class="text-amber-600 focus:ring-amber-500 h-4 w-4">
+                                    <div>
+                                        <span class="font-bold text-stone-900 text-sm">Pack 3 Bonnets</span>
+                                        <span class="bg-rose-100 text-rose-800 text-[10px] font-bold px-2 py-0.5 rounded-full">Meilleure Offre</span>
+                                    </div>
+                                    <span class="text-xs text-stone-500">Économisez 40 DH</span>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-amber-900 font-extrabold text-lg">229 DH</div>
+                                    <div class="text-stone-400 text-xs line-through">269 DH</div>
                                 </div>
                             </label>
                         </div>
@@ -151,6 +173,16 @@
                             <button type="button" onclick="selectSecondColor('Brun', 0)" class="sec-color-btn px-3 py-1.5 rounded-xl border-2 border-stone-200 text-xs font-semibold text-stone-700 hover:border-amber-600 focus:outline-none transition-all">Brun</button>
                             <button type="button" onclick="selectSecondColor('Blanc', 1)" class="sec-color-btn px-3 py-1.5 rounded-xl border-2 border-amber-600 bg-amber-50 text-xs font-semibold text-amber-900 focus:outline-none transition-all">Blanc</button>
                             <button type="button" onclick="selectSecondColor('Beige', 2)" class="sec-color-btn px-3 py-1.5 rounded-xl border-2 border-stone-200 text-xs font-semibold text-stone-700 hover:border-amber-600 focus:outline-none transition-all">Beige</button>
+                        </div>
+                    </div>
+
+                    <!-- Third Color Selection for Pack 3 (Hidden by default) -->
+                    <div id="third-color-container" class="hidden pt-3 border-t border-stone-100">
+                        <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-2">Couleur du 3ème bonnet : <span id="selected-third-color-name" class="font-normal text-stone-600">Léopard Blanc</span></label>
+                        <div class="flex space-x-3" id="third-color-selectors">
+                            <button type="button" onclick="selectThirdColor('Brun', 0)" class="sec-color-btn px-3 py-1.5 rounded-xl border-2 border-stone-200 text-xs font-semibold text-stone-700 hover:border-amber-600 focus:outline-none transition-all">Brun</button>
+                            <button type="button" onclick="selectThirdColor('Blanc', 1)" class="sec-color-btn px-3 py-1.5 rounded-xl border-2 border-amber-600 bg-amber-50 text-xs font-semibold text-amber-900 focus:outline-none transition-all">Blanc</button>
+                            <button type="button" onclick="selectThirdColor('Beige', 2)" class="sec-color-btn px-3 py-1.5 rounded-xl border-2 border-stone-200 text-xs font-semibold text-stone-700 hover:border-amber-600 focus:outline-none transition-all">Beige</button>
                         </div>
                     </div>
 
@@ -212,6 +244,14 @@
                     </div>
                 </div>
 
+                <!-- Upsell Checkbox: +2nd bonnet for +70 DH when 1 Bonnet selected -->
+                <div id="upsell-checkbox" class="mb-4 pt-4 border-t border-stone-100 hidden">
+                    <label class="flex items-center space-x-2">
+                        <input type="checkbox" id="add-second-bonnet" class="rounded border-amber-600 focus:ring-amber-500" onchange="toggleUpsell(this)">
+                        <span class="text-sm text-stone-700">+ Ajouter un 2ème bonnet pour seulement +70 DH (169 DH total)</span>
+                    </label>
+                </div>
+
                 <!-- Submit WhatsApp Button -->
                 <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 px-6 rounded-2xl shadow-lg shadow-emerald-600/20 flex items-center justify-center space-x-3 transition-all transform active:scale-[0.99]">
                     <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
@@ -255,6 +295,7 @@
         let currentPack = 1;
         let selectedColor = "Brun";
         let selectedSecondColor = "Blanc";
+        let upsellActive = false;
 
         // Gallery Image Switcher
         function changeImage(src, index) {
@@ -313,6 +354,7 @@
             currentPack = packNum;
             const pack1Card = document.querySelector('#pack-options label:nth-child(1)');
             const pack2Card = document.querySelector('#pack-options label:nth-child(2)');
+            const pack3Card = document.querySelector('#pack-options label:nth-child(3)');
             const secondColorContainer = document.getElementById('second-color-container');
 
             if (packNum === 1) {
@@ -320,13 +362,21 @@
                 pack2Card.className = "pack-card relative flex items-center justify-between p-4 rounded-2xl border-2 border-stone-200 bg-white hover:border-stone-300 cursor-pointer transition-all";
                 pack1Card.querySelector('input').checked = true;
                 pack2Card.querySelector('input').checked = false;
+                pack3Card.querySelector('input').checked = false;
                 secondColorContainer.classList.add('hidden');
-            } else {
+                thirdColorContainer.classList.add('hidden');
+            } else if (packNum === 2) {
                 pack2Card.className = "pack-card relative flex items-center justify-between p-4 rounded-2xl border-2 border-amber-600 bg-amber-50/50 cursor-pointer transition-all";
                 pack1Card.className = "pack-card relative flex items-center justify-between p-4 rounded-2xl border-2 border-stone-200 bg-white hover:border-stone-300 cursor-pointer transition-all";
-                pack2Card.querySelector('input').checked = true;
-                pack1Card.querySelector('input').checked = false;
+                pack3Card.querySelector('input').checked = false;
+                thirdColorContainer.classList.add('hidden');
                 secondColorContainer.classList.remove('hidden');
+            } else {
+                pack3Card.className = "pack-card relative flex items-center justify-between p-4 rounded-2xl border-2 border-amber-600 bg-amber-100 cursor-pointer transition-all";
+                pack2Card.className = "pack-card relative flex items-center justify-between p-4 rounded-2xl border-2 border-stone-200 bg-white hover:border-stone-300 cursor-pointer transition-all";
+                pack1Card.querySelector('input').checked = false;
+                secondColorContainer.classList.add('hidden');
+                thirdColorContainer.classList.remove('hidden');
             }
             updateSummary();
         }
@@ -343,9 +393,12 @@
             if (currentPack === 1) {
                 productPrice = STORE_CONFIG.prices.pack1.promo;
                 productLabel = `1x ${STORE_CONFIG.brand} (${selectedColor})`;
-            } else {
+            } else if (currentPack === 2) {
                 productPrice = STORE_CONFIG.prices.pack2.promo;
                 productLabel = `Pack 2 Bonnets (${selectedColor} + ${selectedSecondColor})`;
+            } else {
+                productPrice = 229;
+                productLabel = `Pack 3 Bonnets (${selectedColor} + ${selectedSecondColor} + ${document.getElementById('selected-third-color-name').textContent})`;
             }
 
             const total = productPrice + deliveryFee;
@@ -366,6 +419,48 @@
         }
 
         // WhatsApp Order Generation
+        function toggleUpsell(checkbox) {
+            upsellActive = checkbox.checked;
+            const secondColorContainer = document.getElementById('second-color-container');
+            const packOptions = document.getElementById('pack-options');
+
+            if (upsellActive) {
+                // Switch to Pack 2
+                document.querySelector('#pack-options input[value="2"]').checked = true;
+                setPack(2);
+                secondColorContainer.classList.remove('hidden');
+            } else {
+                // Go back to Pack 1
+                document.querySelector('#pack-options input[value="1"]').checked = true;
+                setPack(1);
+                secondColorContainer.classList.add('hidden');
+            }
+            updateSummary();
+        }
+
+        function updateDeliveryBanner() {
+            const now = new Date();
+            const hours = now.getHours();
+            const bannerText = document.getElementById('banner-text');
+            const stockBadge = document.getElementById('stock-badge');
+
+            if (hours < 16) {
+                bannerText.textContent = "Commandez avant 16h pour une livraison demain à Casablanca 🚚";
+            } else {
+                bannerText.textContent = "Livraison sous 24h à Casablanca";
+            }
+
+            // Update stock badge based on selected color
+            const selectedColor = document.getElementById('selected-color-name').textContent;
+            if (selectedColor.includes('Blanc')) {
+                stockBadge.textContent = "Stock limité";
+                stockBadge.className = "px-2 py-1 rounded text-xs font-medium bg-amber-100 text-amber-800";
+            } else {
+                stockBadge.textContent = "En stock";
+                stockBadge.className = "px-2 py-1 rounded text-xs font-medium bg-green-100 text-green-800";
+            }
+        }
+
         function handleWhatsAppOrder(event) {
             event.preventDefault();
 
@@ -376,12 +471,27 @@
 
             const isCasablanca = city === "Casablanca";
             const deliveryFee = isCasablanca ? STORE_CONFIG.delivery.casablanca : STORE_CONFIG.delivery.other;
-            const productPrice = currentPack === 1 ? STORE_CONFIG.prices.pack1.promo : STORE_CONFIG.prices.pack2.promo;
-            const total = productPrice + deliveryFee;
 
-            let orderDescription = currentPack === 1
-                ? `1x Bonnet ${selectedColor}`
-                : `Pack 2 Bonnets (${selectedColor} & ${selectedSecondColor})`;
+            let productPrice;
+            let orderDescription;
+            let colorDesc;
+
+            if (currentPack === 1) {
+                productPrice = STORE_CONFIG.prices.pack1.promo;
+                colorDesc = selectedColor;
+                orderDescription = `1x Bonnet ${selectedColor}`;
+            } else if (currentPack === 2) {
+                productPrice = STORE_CONFIG.prices.pack2.promo;
+                colorDesc = `${selectedColor} & ${selectedSecondColor}`;
+                orderDescription = `Pack 2 Bonnets (${selectedColor} & ${selectedSecondColor})`;
+            } else {
+                const thirdColor = document.getElementById('selected-third-color-name').textContent;
+                productPrice = 229;
+                colorDesc = `${selectedColor} & ${selectedSecondColor} & ${thirdColor}`;
+                orderDescription = `Pack 3 Bonnets (${selectedColor} & ${selectedSecondColor} & ${thirdColor})`;
+            }
+
+            const total = productPrice + deliveryFee;
 
             const message = `Bonjour, je souhaite commander :
 📦 *${orderDescription}*
@@ -402,6 +512,7 @@
         // Initial call on load
         window.addEventListener('DOMContentLoaded', () => {
             updateSummary();
+            updateDeliveryBanner();
         });
     </script>
 </body>
