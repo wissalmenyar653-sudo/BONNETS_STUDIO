@@ -1,0 +1,408 @@
+﻿<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bonnet Fourrure Léopard | Boutique Exclusive Maroc</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#fdf8f6',
+                            100: '#f2e8e5',
+                            600: '#b45309',
+                            700: '#92400e',
+                            800: '#78350f',
+                            900: '#451a03',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-900 antialiased selection:bg-amber-100 selection:text-amber-900">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-stone-900 text-stone-100 text-xs sm:text-sm py-2 px-4 text-center font-medium tracking-wide">
+        ✨ Livraison gratuite à Casablanca 🚚 | Paiement à la livraison 🇲🇦
+    </div>
+
+    <!-- Header / Navbar -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-stone-200">
+        <div class="max-w-3xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <span class="text-xl font-extrabold tracking-tight text-stone-900" id="brand-name">Bonnet Fourrure Léopard</span>
+            </div>
+            <a href="#commander" class="bg-stone-900 hover:bg-stone-800 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-full shadow-sm transition-all transform active:scale-95">
+                Commander
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-3xl mx-auto px-4 py-6 space-y-8">
+
+        <!-- Product Gallery & Details Section -->
+        <div class="bg-white rounded-3xl p-5 sm:p-8 shadow-sm border border-stone-200/80">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+
+                <!-- Image Gallery -->
+                <div class="space-y-4">
+                    <div class="relative aspect-square rounded-2xl overflow-hidden bg-stone-100 border border-stone-100 shadow-inner">
+                        <img id="main-image" src="images/leopard-brun.jpg" alt="Bonnet Fourrure Léopard" class="w-full h-full object-cover object-center transition-all duration-300">
+                        <div class="absolute top-3 left-3 bg-rose-600 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow">
+                            Offre Limitée
+                        </div>
+                    </div>
+                    <!-- Thumbnails -->
+                    <div class="grid grid-cols-3 gap-3" id="thumbnail-container">
+                        <button onclick="changeImage('images/leopard-brun.jpg', 0)" class="thumb-btn relative aspect-square rounded-xl overflow-hidden border-2 border-amber-600 focus:outline-none transition-all">
+                            <img src="images/leopard-brun.jpg" alt="Brun" class="w-full h-full object-cover">
+                        </button>
+                        <button onclick="changeImage('images/leopard-blanc.jpg', 1)" class="thumb-btn relative aspect-square rounded-xl overflow-hidden border-2 border-transparent hover:border-stone-300 focus:outline-none transition-all">
+                            <img src="images/leopard-blanc.jpg" alt="Blanc" class="w-full h-full object-cover">
+                        </button>
+                        <button onclick="changeImage('images/leopard-beige.jpg', 2)" class="thumb-btn relative aspect-square rounded-xl overflow-hidden border-2 border-transparent hover:border-stone-300 focus:outline-none transition-all">
+                            <img src="images/leopard-beige.jpg" alt="Beige" class="w-full h-full object-cover">
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product Info & Options -->
+                <div class="space-y-6">
+                    <div>
+                        <div class="flex items-center space-x-2 mb-1">
+                            <span class="inline-flex items-center text-xs font-semibold bg-amber-50 text-amber-800 px-2.5 py-0.5 rounded-full border border-amber-200">
+                                🌟 Tendance Hiver
+                            </span>
+                            <span class="text-xs text-stone-500 font-medium">En stock (Expédition rapide)</span>
+                        </div>
+                        <h1 class="text-2xl sm:text-3xl font-extrabold text-stone-900 tracking-tight" id="display-title">Bonnet Fourrure Léopard</h1>
+                        <p class="text-stone-600 text-sm mt-2 leading-relaxed">
+                            Ultra-doux, chaud et élégant. Le bonnet indispensable de la saison pour sublimer votre style hivernal avec une touche sauvage chic.
+                        </p>
+                    </div>
+
+                    <!-- Color Selection -->
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-2">Couleur principale : <span id="selected-color-name" class="font-normal text-stone-600">Léopard Brun</span></label>
+                        <div class="flex space-x-3" id="color-selectors">
+                            <button type="button" onclick="selectColor('Brun', 'images/leopard-brun.jpg', 0)" class="color-btn w-9 h-9 rounded-full bg-amber-900 border-2 ring-2 ring-offset-2 ring-amber-600 focus:outline-none transition-all" title="Brun"></button>
+                            <button type="button" onclick="selectColor('Blanc', 'images/leopard-blanc.jpg', 1)" class="color-btn w-9 h-9 rounded-full bg-stone-200 border-2 border-stone-300 hover:ring-2 hover:ring-offset-2 hover:ring-stone-400 focus:outline-none transition-all" title="Blanc"></button>
+                            <button type="button" onclick="selectColor('Beige', 'images/leopard-beige.jpg', 2)" class="color-btn w-9 h-9 rounded-full bg-amber-200 border-2 border-amber-300 hover:ring-2 hover:ring-offset-2 hover:ring-amber-400 focus:outline-none transition-all" title="Beige"></button>
+                        </div>
+                    </div>
+
+                    <!-- Pack Selection Cards -->
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-2">Choisissez votre offre :</label>
+                        <div class="grid grid-cols-1 gap-3" id="pack-options">
+                            <!-- Pack 1 -->
+                            <label onclick="setPack(1)" class="pack-card relative flex items-center justify-between p-4 rounded-2xl border-2 border-amber-600 bg-amber-50/50 cursor-pointer transition-all">
+                                <div class="flex items-center space-x-3">
+                                    <input type="radio" name="pack" value="1" checked class="text-amber-600 focus:ring-amber-500 h-4 w-4">
+                                    <div>
+                                        <span class="block font-bold text-stone-900 text-sm">1 Bonnet</span>
+                                        <span class="block text-xs text-stone-500">Idéal pour un cadeau ou soi-même</span>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-amber-900 font-extrabold text-lg">99 DH</div>
+                                    <div class="text-stone-400 text-xs line-through">129 DH</div>
+                                </div>
+                            </label>
+
+                            <!-- Pack 2 -->
+                            <label onclick="setPack(2)" class="pack-card relative flex items-center justify-between p-4 rounded-2xl border-2 border-stone-200 bg-white hover:border-stone-300 cursor-pointer transition-all">
+                                <div class="flex items-center space-x-3">
+                                    <input type="radio" name="pack" value="2" class="text-amber-600 focus:ring-amber-500 h-4 w-4">
+                                    <div>
+                                        <div class="flex items-center space-x-2">
+                                            <span class="font-bold text-stone-900 text-sm">Pack 2 Bonnets</span>
+                                            <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-full">Économie max</span>
+                                        </div>
+                                        <span class="block text-xs text-stone-500">Changez de style selon vos envies</span>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-amber-900 font-extrabold text-lg">169 DH</div>
+                                    <div class="text-stone-400 text-xs line-through">189 DH</div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Second Color Selection for Pack 2 (Hidden by default) -->
+                    <div id="second-color-container" class="hidden pt-3 border-t border-stone-100">
+                        <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-2">Couleur du 2ème bonnet : <span id="selected-second-color-name" class="font-normal text-stone-600">Léopard Blanc</span></label>
+                        <div class="flex space-x-3" id="second-color-selectors">
+                            <button type="button" onclick="selectSecondColor('Brun', 0)" class="sec-color-btn px-3 py-1.5 rounded-xl border-2 border-stone-200 text-xs font-semibold text-stone-700 hover:border-amber-600 focus:outline-none transition-all">Brun</button>
+                            <button type="button" onclick="selectSecondColor('Blanc', 1)" class="sec-color-btn px-3 py-1.5 rounded-xl border-2 border-amber-600 bg-amber-50 text-xs font-semibold text-amber-900 focus:outline-none transition-all">Blanc</button>
+                            <button type="button" onclick="selectSecondColor('Beige', 2)" class="sec-color-btn px-3 py-1.5 rounded-xl border-2 border-stone-200 text-xs font-semibold text-stone-700 hover:border-amber-600 focus:outline-none transition-all">Beige</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Checkout Form & Summary Section -->
+        <div id="commander" class="bg-white rounded-3xl p-5 sm:p-8 shadow-sm border border-stone-200/80 space-y-6">
+            <div class="border-b border-stone-100 pb-4">
+                <h2 class="text-xl font-bold text-stone-900 tracking-tight">Finaliser votre commande</h2>
+                <p class="text-xs text-stone-500 mt-1">Remplissez vos coordonnées pour valider rapidement via WhatsApp.</p>
+            </div>
+
+            <form id="order-form" onsubmit="handleWhatsAppOrder(event)" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">Nom complet *</label>
+                        <input type="text" id="customer-name" required placeholder="Ex: Kenza Alami" class="w-full px-4 py-3 rounded-xl border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-600 focus:border-transparent transition-all">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">Téléphone / WhatsApp *</label>
+                        <input type="tel" id="customer-phone" required placeholder="Ex: 06 12 34 56 78" class="w-full px-4 py-3 rounded-xl border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-600 focus:border-transparent transition-all">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">Ville *</label>
+                        <select id="customer-city" onchange="updateSummary()" class="w-full px-4 py-3 rounded-xl border border-stone-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amber-600 focus:border-transparent transition-all">
+                            <option value="Casablanca">Casablanca</option>
+                            <option value="Rabat">Rabat</option>
+                            <option value="Marrakech">Marrakech</option>
+                            <option value="Tanger">Tanger</option>
+                            <option value="Fès">Fès</option>
+                            <option value="Agadir">Agadir</option>
+                            <option value="Autre">Autre ville (Hors Casablanca)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">Adresse de livraison *</label>
+                        <input type="text" id="customer-address" required placeholder="Ex: Maarif, Rue Al Fourat" class="w-full px-4 py-3 rounded-xl border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-600 focus:border-transparent transition-all">
+                    </div>
+                </div>
+
+                <!-- Order Calculation Summary Box -->
+                <div class="bg-stone-50 rounded-2xl p-4 sm:p-5 border border-stone-200/60 space-y-2.5">
+                    <div class="flex justify-between text-sm text-stone-600">
+                        <span id="summary-product-label">1x Bonnet Fourrure Léopard (Brun)</span>
+                        <span id="summary-product-price" class="font-semibold text-stone-900">99 DH</span>
+                    </div>
+                    <div class="flex justify-between text-sm text-stone-600">
+                        <span>Frais de livraison</span>
+                        <span id="summary-delivery-fee" class="font-semibold text-emerald-600">Gratuit (0 DH)</span>
+                    </div>
+                    <div class="border-t border-stone-200 pt-2.5 flex justify-between items-center">
+                        <span class="font-bold text-stone-900 text-base">Total à payer</span>
+                        <span id="summary-total-price" class="font-extrabold text-xl text-amber-900">99 DH</span>
+                    </div>
+                </div>
+
+                <!-- Submit WhatsApp Button -->
+                <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 px-6 rounded-2xl shadow-lg shadow-emerald-600/20 flex items-center justify-center space-x-3 transition-all transform active:scale-[0.99]">
+                    <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+                        <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.666.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+                    </svg>
+                    <span>Commander via WhatsApp</span>
+                </button>
+            </form>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-3xl mx-auto px-4 py-8 text-center text-xs text-stone-500 space-y-2">
+        <p>© 2026 Bonnet Fourrure Léopard - Tous droits réservés 🇲🇦</p>
+        <p>Paiement sécurisé à la réception de votre commande</p>
+    </footer>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // STORE_CONFIG as requested
+        const STORE_CONFIG = {
+            brand: "Bonnet Fourrure Léopard",
+            whatsapp: "212664810468",
+            prices: {
+                pack1: { regular: 129.00, promo: 99.00 },
+                pack2: { regular: 189.00, promo: 169.00 }
+            },
+            delivery: {
+                casablanca: 0,
+                other: 35
+            },
+            paths: [
+                "images/leopard-brun.jpg",
+                "images/leopard-blanc.jpg",
+                "images/leopard-beige.jpg"
+            ]
+        };
+
+        // Application State
+        let currentPack = 1;
+        let selectedColor = "Brun";
+        let selectedSecondColor = "Blanc";
+
+        // Gallery Image Switcher
+        function changeImage(src, index) {
+            document.getElementById('main-image').src = src;
+            // Update thumbnail borders
+            const thumbs = document.querySelectorAll('.thumb-btn');
+            thumbs.forEach((btn, idx) => {
+                if (idx === index) {
+                    btn.classList.add('border-amber-600');
+                    btn.classList.remove('border-transparent');
+                } else {
+                    btn.classList.remove('border-amber-600');
+                    btn.classList.add('border-transparent');
+                }
+            });
+        }
+
+        // Color Selection
+        function selectColor(colorName, imageSrc, imageIndex) {
+            selectedColor = colorName;
+            document.getElementById('selected-color-name').textContent = `Léopard ${colorName}`;
+            changeImage(imageSrc, imageIndex);
+
+            // Highlight color buttons
+            const buttons = document.querySelectorAll('#color-selectors button');
+            buttons.forEach((btn, idx) => {
+                if (idx === imageIndex) {
+                    btn.classList.add('ring-2', 'ring-offset-2', 'ring-amber-600');
+                } else {
+                    btn.classList.remove('ring-2', 'ring-offset-2', 'ring-amber-600');
+                }
+            });
+            updateSummary();
+        }
+
+        // Second Color Selection for Pack 2
+        function selectSecondColor(colorName, index) {
+            selectedSecondColor = colorName;
+            document.getElementById('selected-second-color-name').textContent = `Léopard ${colorName}`;
+
+            const buttons = document.querySelectorAll('.sec-color-btn');
+            buttons.forEach((btn, idx) => {
+                if (idx === index) {
+                    btn.classList.add('border-amber-600', 'bg-amber-50', 'text-amber-900');
+                    btn.classList.remove('border-stone-200', 'text-stone-700');
+                } else {
+                    btn.classList.remove('border-amber-600', 'bg-amber-50', 'text-amber-900');
+                    btn.classList.add('border-stone-200', 'text-stone-700');
+                }
+            });
+            updateSummary();
+        }
+
+        // Pack Selection
+        function setPack(packNum) {
+            currentPack = packNum;
+            const pack1Card = document.querySelector('#pack-options label:nth-child(1)');
+            const pack2Card = document.querySelector('#pack-options label:nth-child(2)');
+            const secondColorContainer = document.getElementById('second-color-container');
+
+            if (packNum === 1) {
+                pack1Card.className = "pack-card relative flex items-center justify-between p-4 rounded-2xl border-2 border-amber-600 bg-amber-50/50 cursor-pointer transition-all";
+                pack2Card.className = "pack-card relative flex items-center justify-between p-4 rounded-2xl border-2 border-stone-200 bg-white hover:border-stone-300 cursor-pointer transition-all";
+                pack1Card.querySelector('input').checked = true;
+                pack2Card.querySelector('input').checked = false;
+                secondColorContainer.classList.add('hidden');
+            } else {
+                pack2Card.className = "pack-card relative flex items-center justify-between p-4 rounded-2xl border-2 border-amber-600 bg-amber-50/50 cursor-pointer transition-all";
+                pack1Card.className = "pack-card relative flex items-center justify-between p-4 rounded-2xl border-2 border-stone-200 bg-white hover:border-stone-300 cursor-pointer transition-all";
+                pack2Card.querySelector('input').checked = true;
+                pack1Card.querySelector('input').checked = false;
+                secondColorContainer.classList.remove('hidden');
+            }
+            updateSummary();
+        }
+
+        // Update Summary Calculations
+        function updateSummary() {
+            const city = document.getElementById('customer-city').value;
+            const isCasablanca = city === "Casablanca";
+            const deliveryFee = isCasablanca ? STORE_CONFIG.delivery.casablanca : STORE_CONFIG.delivery.other;
+
+            let productPrice = 0;
+            let productLabel = "";
+
+            if (currentPack === 1) {
+                productPrice = STORE_CONFIG.prices.pack1.promo;
+                productLabel = `1x ${STORE_CONFIG.brand} (${selectedColor})`;
+            } else {
+                productPrice = STORE_CONFIG.prices.pack2.promo;
+                productLabel = `Pack 2 Bonnets (${selectedColor} + ${selectedSecondColor})`;
+            }
+
+            const total = productPrice + deliveryFee;
+
+            document.getElementById('summary-product-label').textContent = productLabel;
+            document.getElementById('summary-product-price').textContent = productPrice + " DH";
+
+            const deliveryEl = document.getElementById('summary-delivery-fee');
+            if (deliveryFee === 0) {
+                deliveryEl.textContent = "Gratuit (0 DH)";
+                deliveryEl.className = "font-semibold text-emerald-600";
+            } else {
+                deliveryEl.textContent = deliveryFee + " DH";
+                deliveryEl.className = "font-semibold text-stone-900";
+            }
+
+            document.getElementById('summary-total-price').textContent = total + " DH";
+        }
+
+        // WhatsApp Order Generation
+        function handleWhatsAppOrder(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('customer-name').value.trim();
+            const phone = document.getElementById('customer-phone').value.trim();
+            const city = document.getElementById('customer-city').value;
+            const address = document.getElementById('customer-address').value.trim();
+
+            const isCasablanca = city === "Casablanca";
+            const deliveryFee = isCasablanca ? STORE_CONFIG.delivery.casablanca : STORE_CONFIG.delivery.other;
+            const productPrice = currentPack === 1 ? STORE_CONFIG.prices.pack1.promo : STORE_CONFIG.prices.pack2.promo;
+            const total = productPrice + deliveryFee;
+
+            let orderDescription = currentPack === 1
+                ? `1x Bonnet ${selectedColor}`
+                : `Pack 2 Bonnets (${selectedColor} & ${selectedSecondColor})`;
+
+            const message = `Bonjour, je souhaite commander :
+📦 *${orderDescription}*
+💰 Prix : ${productPrice} DH
+🚚 Livraison : ${city} (${deliveryFee === 0 ? 'Gratuit' : deliveryFee + ' DH'})
+💳 Total : *${total} DH*
+
+👤 Nom : ${name}
+📞 Tél : ${phone}
+📍 Adresse : ${address}, ${city}`;
+
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/${STORE_CONFIG.whatsapp}?text=${encodedMessage}`;
+
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // Initial call on load
+        window.addEventListener('DOMContentLoaded', () => {
+            updateSummary();
+        });
+    </script>
+</body>
+</html>
