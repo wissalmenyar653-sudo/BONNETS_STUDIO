@@ -461,13 +461,19 @@
             }
         }
 
-        function handleWhatsAppOrder(event) {
+        async function handleWhatsAppOrder(event) {
             event.preventDefault();
 
             const name = document.getElementById('customer-name').value.trim();
             const phone = document.getElementById('customer-phone').value.trim();
             const city = document.getElementById('customer-city').value;
             const address = document.getElementById('customer-address').value.trim();
+
+            // Validate required fields
+            if (!name || !phone) {
+                alert('Veuillez remplir le nom complet et le numéro de téléphone.');
+                return;
+            }
 
             const isCasablanca = city === "Casablanca";
             const deliveryFee = isCasablanca ? STORE_CONFIG.delivery.casablanca : STORE_CONFIG.delivery.other;
@@ -492,6 +498,33 @@
             }
 
             const total = productPrice + deliveryFee;
+
+            const orderData = {
+                name,
+                phone,
+                city,
+                address,
+                bundle: `Pack ${currentPack}`,
+                colors: `${selectedColor}${currentPack >= 2 ? ' & ' + selectedSecondColor : ''}${currentPack === 3 ? ' & ' + document.getElementById('selected-third-color-name').textContent : ''}`,
+                shipping: deliveryFee,
+                total,
+                createdAt: new Date().toISOString()
+            };
+
+            // Send to backend to log the order (non-blocking)
+            try {
+                await fetch('/api/orders', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(orderData),
+                    keepalive: true
+                });
+            } catch (error) {
+                // Silently fail — WhatsApp order still proceeds
+                console.error('Order logging failed:', error);
+            }
 
             const message = `Bonjour, je souhaite commander :
 📦 *${orderDescription}*

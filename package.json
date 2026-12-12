@@ -1,0 +1,13 @@
+{
+  "name": "bonnets-studio",
+  "version": "1.0.0",
+  "description": "Winter shop - Bonnets fourrure léopard boutique marocaine",
+  "type": "module",
+  "scripts": {
+    "dev": "echo 'Development server'",
+    "build": "echo 'Build complete'"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^2.0.0"
+  }
+}
