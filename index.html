@@ -14,9 +14,25 @@
                         brand: {
                             50: '#fdf8f6',
                             100: '#f2e8e5',
+                            200: '#e4d5c3',
+                            300: '#d5c5b3',
+                            400: '#c6b5a3',
+                            500: '#a79584',
                             600: '#b45309',
                             700: '#92400e',
                             800: '#78350f',
+                            900: '#451a03',
+                        },
+                        chalet: {
+                            50: '#faf7f2',
+                            100: '#f3ece1',
+                            200: '#e8dfd3',
+                            300: '#dddac4',
+                            400: '#d0c8b8',
+                            500: '#a59585',
+                            600: '#985d26',
+                            700: '#804d1e',
+                            800: '#683e15',
                             900: '#451a03',
                         }
                     }
@@ -28,7 +44,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700;italic&display=swap" rel="stylesheet">
     <style>
+        .font-serif { font-family: 'Cormorant Garamond', serif; }
         body { font-family: 'Plus Jakarta Sans', sans-serif; }
     </style>
 </head>
@@ -40,12 +58,12 @@
     </div>
 
     <!-- Header / Navbar -->
-    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-stone-200">
+    <header class="sticky top-0 z-40 bg-amber-50/90 backdrop-blur-md border-b border-amber-200">
         <div class="max-w-3xl mx-auto px-4 h-16 flex items-center justify-between">
             <div class="flex items-center space-x-2">
-                <span class="text-xl font-extrabold tracking-tight text-stone-900" id="brand-name">Bonnet Fourrure Léopard</span>
+                <span class="text-xl font-extrabold tracking-tight text-amber-900 font-serif" id="brand-name">Bonnet Fourrure Léopard</span>
             </div>
-            <a href="#commander" class="bg-stone-900 hover:bg-stone-800 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-full shadow-sm transition-all transform active:scale-95">
+            <a href="#commander" class="bg-amber-600 hover:bg-amber-700 text-amber-50 text-xs sm:text-sm font-semibold px-4 py-2 rounded-full shadow-sm transition-all transform active:scale-95">
                 Commander
             </a>
         </div>
@@ -57,12 +75,14 @@
         <!-- Product Gallery & Details Section -->
         <div class="bg-white rounded-3xl p-5 sm:p-8 shadow-sm border border-stone-200/80">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+                <div>
+                    <div class="relative aspect-square rounded-2xl overflow-hidden bg-stone-100 border border-stone-100 shadow-inner">
 
                 <!-- Image Gallery -->
                 <div class="space-y-4">
-                    <div class="relative aspect-square rounded-2xl overflow-hidden bg-stone-100 border border-stone-100 shadow-inner">
+                    <div class="relative aspect-square rounded-2xl overflow-hidden bg-stone-50 border border-stone-100 shadow-inner">
                         <img id="main-image" src="images/leopard-brun.jpg" alt="Bonnet Fourrure Léopard" class="w-full h-full object-cover object-center transition-all duration-300">
-                        <div class="absolute top-3 left-3 bg-rose-600 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow">
+                        <div class="absolute top-3 left-3 bg-amber-600 text-amber-50 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow">
                             Offre Limitée
                         </div>
                     </div>
@@ -96,9 +116,9 @@
                     </div>
 
 <!-- Live Delivery Cutoff & Stock Urgency Banner -->
-                    <div id="delivery-banner" class="mt-3 mb-4 rounded-xl bg-amber-50 border-l-4 border-amber-600 p-3 text-sm text-amber-800 flex items-center gap-2">
+                    <div id="delivery-banner" class="mt-3 mb-4 rounded-xl bg-chat-50 border-l-4 border-chat-200 p-3 text-sm text-chat-800 flex items-center gap-2">
                         <span id="banner-text">Commandez avant 16h pour une livraison demain à Casablanca 🚚</span>
-                        <span id="stock-badge" class="px-2 py-1 rounded text-xs font-medium bg-green-100 text-green-800">En stock</span>
+                        <span id="stock-badge" class="px-2 py-1 rounded text-xs font-medium bg-amber-100 text-amber-800">En stock</span>
                     </div>
 
                     <!-- Social Proof Section -->
@@ -106,12 +126,12 @@
                         <h2 class="text-sm font-semibold text-stone-700 uppercase tracking-wider mb-3">Avis de nos clientes (4.9/5)</h2>
                         <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
                             <!-- Review 1 -->
-                            <div class="bg-white p-4 rounded-2xl border border-stone-200/50 shadow-sm">
+                            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 shadow-sm">
                                 <div class="flex items-center space-x-3 mb-2">
-                                    <div class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-xs font-bold">4.9</div>
+                                    <div class="w-8 h-8 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-xs font-bold">4.9</div>
                                     <div>
-                                        <p class="font-medium text-stone-900">Merci!</p>
-                                        <p class="text-xs text-stone-500">"Bonnet magnifique, très doux et chaud. La livraison à Casablanca était rapide et j'ai payé directement au livreur sans problème."</p>
+                                        <p class="font-medium text-amber-900">Merci !</p>
+                                        <p class="text-xs text-amber-700">"Bonnet magnifique, très doux et chaud. La livraison à Casablanca était rapide et j'ai payé directement au livreur sans problème."</p>
                                     </div>
                                 </div>
                                 <div class="flex text-amber-500 space-x-0.5">
@@ -121,16 +141,16 @@
                                     <span class="text-xs font-bold">★</span>
                                     <span class="text-xs font-bold">★</span>
                                 </div>
-                                <div class="text-xs text-stone-500">Fatima, Casablanca</div>
-                                <div class="text-[10px] text-emerald-500">Vérifié acheteur</div>
+                                <div class="text-xs text-amber-600">Fatima, Casablanca</div>
+                                <div class="text-[10px] text-amber-400">Vérifié acheteur</div>
                             </div>
                             <!-- Review 2 -->
-                            <div class="bg-white p-4 rounded-2xl border border-stone-200/50 shadow-sm">
+                            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 shadow-sm">
                                 <div class="flex items-center space-x-3 mb-2">
-                                    <div class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-xs font-bold">4.9</div>
+                                    <div class="w-8 h-8 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-xs font-bold">4.9</div>
                                     <div>
-                                        <p class="font-medium text-stone-900">Cadeau réussi!</p>
-                                        <p class="text-xs text-stone-500">"J'ai offert ce bonnet à ma femme pour notre anniversaire à Marrakech. Elle l'adore, l'intérieur en polaire est très confortable et la qualité est excellente pour le prix."</p>
+                                        <p class="font-medium text-amber-900">Cadeau réussi !</p>
+                                        <p class="text-xs text-amber-700">"J'ai offert ce bonnet à ma femme pour notre anniversaire à Marrakech. Elle l'adore, l'intérieur en polaire est très confortable et la qualité est excellente pour le prix."</p>
                                     </div>
                                 </div>
                                 <div class="flex text-amber-500 space-x-0.5">
@@ -140,16 +160,16 @@
                                     <span class="text-xs font-bold">★</span>
                                     <span class="text-xs font-bold">★</span>
                                 </div>
-                                <div class="text-xs text-stone-500">Aisha, Marrakech</div>
-                                <div class="text-[10px] text-emerald-500">Vérifié acheteur</div>
+                                <div class="text-xs text-amber-600">Aisha, Marrakech</div>
+                                <div class="text-[10px] text-amber-400">Vérifié acheteur</div>
                             </div>
                             <!-- Review 3 -->
-                            <div class="bg-white p-4 rounded-2xl border border-stone-200/50 shadow-sm">
+                            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 shadow-sm">
                                 <div class="flex items-center space-x-3 mb-2">
-                                    <div class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-xs font-bold">4.9</div>
+                                    <div class="w-8 h-8 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-xs font-bold">4.9</div>
                                     <div>
-                                        <p class="font-medium text-stone-900">Livraison express!</p>
-                                        <p class="text-xs text-stone-500">"Commandé le matin, reçu le lendemain à Rabat. Le bonnet correspond exactement à la photo, la fourrure léopard est belle et le paiement à la livraison m'a beaucoup rassuré."</p>
+                                        <p class="font-medium text-amber-900">Livraison express !</p>
+                                        <p class="text-xs text-amber-700">"Commandé le matin, reçu le lendemain à Rabat. Le bonnet correspond exactement à la photo, la fourrure léopard est belle et le paiement à la livraison m'a beaucoup rassuré."</p>
                                     </div>
                                 </div>
                                 <div class="flex text-amber-500 space-x-0.5">
@@ -159,8 +179,8 @@
                                     <span class="text-xs font-bold">★</span>
                                     <span class="text-xs font-bold">★</span>
                                 </div>
-                                <div class="text-xs text-stone-500">Omar, Rabat</div>
-                                <div class="text-[10px] text-emerald-500">Vérifié acheteur</div>
+                                <div class="text-xs text-amber-600">Omar, Rabat</div>
+                                <div class="text-[10px] text-amber-400">Vérifié acheteur</div>
                             </div>
                         </div>
                     </div>
@@ -353,15 +373,15 @@
     </main>
 
     <!-- Sticky Mobile Bottom Bar -->
-    <div id="sticky-bottom-bar" class="fixed bottom-0 left-0 right-0 max-w-3xl mx-auto z-50 hidden items-center justify-between px-4 py-3 bg-white/95 backdrop-blur-md border-t border-stone-200 shadow-lg shadow-stone-900/10 rounded-t-2xl transform transition-all duration-300 translate-y-full">
+    <div id="sticky-bottom-bar" class="fixed bottom-0 left-0 right-0 max-w-3xl mx-auto z-50 hidden items-center justify-between px-4 py-3 bg-amber-50/95 backdrop-blur-md border-t border-amber-200 shadow-lg shadow-stone-900/10 rounded-t-2xl transform transition-all duration-300 translate-y-full">
         <div class="flex-1 text-left pr-3 min-w-0">
-            <div class="text-xs text-stone-500 font-medium truncate">Votre commande</div>
-            <div id="sticky-pack-info" class="font-bold text-stone-900 text-sm truncate">1x Bonnet - 99 DH</div>
-            <div id="sticky-shipping-status" class="text-[10px] font-medium mt-0.5 px-2 py-0.5 rounded-full inline-block bg-emerald-100 text-emerald-800">
+            <div class="text-xs text-amber-600 font-medium truncate">Votre commande</div>
+            <div id="sticky-pack-info" class="font-bold text-amber-900 text-sm truncate">1x Bonnet - 99 DH</div>
+            <div id="sticky-shipping-status" class="text-[10px] font-medium mt-0.5 px-2 py-0.5 rounded-full inline-block bg-amber-100 text-amber-800">
                 Plus qu'1 bonnet pour la livraison gratuite
             </div>
         </div>
-        <button type="button" onclick="scrollToOrderForm()" class="flex-shrink-0 bg-stone-900 hover:bg-stone-800 text-white font-bold py-2 px-4 rounded-xl shadow-lg shadow-stone-900/20 text-xs flex items-center justify-center space-x-1.5 transition-all transform active:scale-[0.98] whitespace-nowrap">
+        <button type="button" onclick="scrollToOrderForm()" class="flex-shrink-0 bg-amber-600 hover:bg-amber-700 text-amber-50 font-bold py-2 px-4 rounded-xl shadow-lg shadow-amber-600/20 text-xs flex items-center justify-center space-x-1.5 transition-all transform active:scale-[0.98] whitespace-nowrap">
             <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
                 <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.666.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
             </svg>
