@@ -623,6 +623,19 @@
             selectedMainColor = colorName;
             document.getElementById('selected-main-color-name').textContent = colorName;
 
+            // Map solid colors to product images
+            const colorImageMap = {
+                "Noir Classique": "images/leopard-brun.jpg",
+                "Beige Sable": "images/leopard-beige.jpg",
+                "Gris Anthracite": "images/leopard-brun.jpg",
+                "Marron Chocolat": "images/leopard-brun.jpg"
+            };
+
+            const imageSrc = colorImageMap[colorName];
+            if (imageSrc) {
+                changeImage(imageSrc, -1); // -1 to avoid highlighting any leopard thumbnail
+            }
+
             const buttons = document.querySelectorAll('.solid-color-btn');
             buttons.forEach((btn, idx) => {
                 if (idx === index) {
