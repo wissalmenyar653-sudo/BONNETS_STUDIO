@@ -101,13 +101,21 @@
                         <span id="stock-badge" class="px-2 py-1 rounded text-xs font-medium bg-green-100 text-green-800">En stock</span>
                     </div>
 
-                    <!-- Color Selection -->
+                    <!-- Color Selection - Original Léopard Colors -->
                     <div>
                         <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-2">Couleur principale : <span id="selected-color-name" class="font-normal text-stone-600">Léopard Brun</span></label>
                         <div class="flex space-x-3" id="color-selectors">
                             <button type="button" onclick="selectColor('Brun', 'images/leopard-brun.jpg', 0)" class="color-btn w-9 h-9 rounded-full bg-amber-900 border-2 ring-2 ring-offset-2 ring-amber-600 focus:outline-none transition-all" title="Brun"></button>
                             <button type="button" onclick="selectColor('Blanc', 'images/leopard-blanc.jpg', 1)" class="color-btn w-9 h-9 rounded-full bg-stone-200 border-2 border-stone-300 hover:ring-2 hover:ring-offset-2 hover:ring-stone-400 focus:outline-none transition-all" title="Blanc"></button>
                             <button type="button" onclick="selectColor('Beige', 'images/leopard-beige.jpg', 2)" class="color-btn w-9 h-9 rounded-full bg-amber-200 border-2 border-amber-300 hover:ring-2 hover:ring-offset-2 hover:ring-amber-400 focus:outline-none transition-all" title="Beige"></button>
+                        </div>
+                    </div>
+
+                    <!-- NEW: Interactive Color Selector for Solid Colors -->
+                    <div id="solid-color-selector" class="pt-4 border-t border-stone-100">
+                        <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-2">Couleur unie : <span id="selected-main-color-name" class="font-normal text-stone-600">Noir Classique</span></label>
+                        <div class="flex flex-wrap gap-2" id="solid-color-swatches">
+                            <!-- Populated by JavaScript -->
                         </div>
                     </div>
 
@@ -252,6 +260,22 @@
                     </label>
                 </div>
 
+                <!-- Moroccan COD Trust & Reassurance Strip -->
+                <div class="mb-4 grid grid-cols-3 gap-3 text-center">
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3">
+                        <div class="text-emerald-700 font-semibold text-xs mb-1">💳 Paiement à la livraison</div>
+                        <div class="text-emerald-600 text-[10px] leading-tight">Payez uniquement à la réception</div>
+                    </div>
+                    <div class="bg-amber-50 border border-amber-200 rounded-xl p-3">
+                        <div class="text-amber-700 font-semibold text-xs mb-1">📦 Vérification du colis</div>
+                        <div class="text-amber-600 text-[10px] leading-tight">Ouvrez et vérifiez avant de payer</div>
+                    </div>
+                    <div class="bg-blue-50 border border-blue-200 rounded-xl p-3">
+                        <div class="text-blue-700 font-semibold text-xs mb-1">🚚 Livraison Express 24h–48h</div>
+                        <div class="text-blue-600 text-[10px] leading-tight">Partout au Maroc</div>
+                    </div>
+                </div>
+
                 <!-- Submit WhatsApp Button -->
                 <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 px-6 rounded-2xl shadow-lg shadow-emerald-600/20 flex items-center justify-center space-x-3 transition-all transform active:scale-[0.99]">
                     <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
@@ -263,6 +287,23 @@
         </div>
 
     </main>
+
+    <!-- Sticky Mobile Bottom Bar -->
+    <div id="sticky-bottom-bar" class="fixed bottom-0 left-0 right-0 max-w-3xl mx-auto z-50 hidden items-center justify-between px-4 py-3 bg-white/95 backdrop-blur-md border-t border-stone-200 shadow-lg shadow-stone-900/10 rounded-t-2xl transform transition-all duration-300 translate-y-full">
+        <div class="flex-1 text-left pr-3 min-w-0">
+            <div class="text-xs text-stone-500 font-medium truncate">Votre commande</div>
+            <div id="sticky-pack-info" class="font-bold text-stone-900 text-sm truncate">1x Bonnet - 99 DH</div>
+            <div id="sticky-shipping-status" class="text-[10px] font-medium mt-0.5 px-2 py-0.5 rounded-full inline-block bg-emerald-100 text-emerald-800">
+                Plus qu'1 bonnet pour la livraison gratuite
+            </div>
+        </div>
+        <button type="button" onclick="scrollToOrderForm()" class="flex-shrink-0 bg-stone-900 hover:bg-stone-800 text-white font-bold py-2 px-4 rounded-xl shadow-lg shadow-stone-900/20 text-xs flex items-center justify-center space-x-1.5 transition-all transform active:scale-[0.98] whitespace-nowrap">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.666.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+            </svg>
+            <span>Commander</span>
+        </button>
+    </div>
 
     <!-- Footer -->
     <footer class="max-w-3xl mx-auto px-4 py-8 text-center text-xs text-stone-500 space-y-2">
@@ -288,6 +329,12 @@
                 "images/leopard-brun.jpg",
                 "images/leopard-blanc.jpg",
                 "images/leopard-beige.jpg"
+            ],
+            colors: [
+                { name: "Noir Classique", code: "noir", display: "Noir Classique", hex: "#1a1a1a" },
+                { name: "Beige Sable", code: "beige-sable", display: "Beige Sable", hex: "#d4c4a8" },
+                { name: "Gris Anthracite", code: "gris", display: "Gris Anthracite", hex: "#3d3d3d" },
+                { name: "Marron Chocolat", code: "marron", display: "Marron Chocolat", hex: "#4a2c1d" }
             ]
         };
 
@@ -295,7 +342,11 @@
         let currentPack = 1;
         let selectedColor = "Brun";
         let selectedSecondColor = "Blanc";
+        let selectedThirdColor = "Blanc";
         let upsellActive = false;
+
+        // New color palette for interactive selector
+        let selectedMainColor = "Noir Classique"; // Default from new palette
 
         // Gallery Image Switcher
         function changeImage(src, index) {
@@ -379,6 +430,7 @@
                 thirdColorContainer.classList.remove('hidden');
             }
             updateSummary();
+            updateStickyBottomBar();
         }
 
         // Update Summary Calculations
@@ -392,13 +444,13 @@
 
             if (currentPack === 1) {
                 productPrice = STORE_CONFIG.prices.pack1.promo;
-                productLabel = `1x ${STORE_CONFIG.brand} (${selectedColor})`;
+                productLabel = `1x ${STORE_CONFIG.brand} (${selectedMainColor})`;
             } else if (currentPack === 2) {
                 productPrice = STORE_CONFIG.prices.pack2.promo;
-                productLabel = `Pack 2 Bonnets (${selectedColor} + ${selectedSecondColor})`;
+                productLabel = `Pack 2 Bonnets (${selectedMainColor} + ${selectedSecondColor})`;
             } else {
                 productPrice = 229;
-                productLabel = `Pack 3 Bonnets (${selectedColor} + ${selectedSecondColor} + ${document.getElementById('selected-third-color-name').textContent})`;
+                productLabel = `Pack 3 Bonnets (${selectedMainColor} + ${selectedSecondColor} + ${document.getElementById('selected-third-color-name').textContent})`;
             }
 
             const total = productPrice + deliveryFee;
@@ -416,6 +468,7 @@
             }
 
             document.getElementById('summary-total-price').textContent = total + " DH";
+            updateStickyBottomBar();
         }
 
         // WhatsApp Order Generation
@@ -484,17 +537,17 @@
 
             if (currentPack === 1) {
                 productPrice = STORE_CONFIG.prices.pack1.promo;
-                colorDesc = selectedColor;
-                orderDescription = `1x Bonnet ${selectedColor}`;
+                colorDesc = selectedMainColor;
+                orderDescription = `1x Bonnet ${selectedMainColor}`;
             } else if (currentPack === 2) {
                 productPrice = STORE_CONFIG.prices.pack2.promo;
-                colorDesc = `${selectedColor} & ${selectedSecondColor}`;
-                orderDescription = `Pack 2 Bonnets (${selectedColor} & ${selectedSecondColor})`;
+                colorDesc = `${selectedMainColor} & ${selectedSecondColor}`;
+                orderDescription = `Pack 2 Bonnets (${selectedMainColor} & ${selectedSecondColor})`;
             } else {
                 const thirdColor = document.getElementById('selected-third-color-name').textContent;
                 productPrice = 229;
-                colorDesc = `${selectedColor} & ${selectedSecondColor} & ${thirdColor}`;
-                orderDescription = `Pack 3 Bonnets (${selectedColor} & ${selectedSecondColor} & ${thirdColor})`;
+                colorDesc = `${selectedMainColor} & ${selectedSecondColor} & ${thirdColor}`;
+                orderDescription = `Pack 3 Bonnets (${selectedMainColor} & ${selectedSecondColor} & ${thirdColor})`;
             }
 
             const total = productPrice + deliveryFee;
@@ -505,7 +558,7 @@
                 city,
                 address,
                 bundle: `Pack ${currentPack}`,
-                colors: `${selectedColor}${currentPack >= 2 ? ' & ' + selectedSecondColor : ''}${currentPack === 3 ? ' & ' + document.getElementById('selected-third-color-name').textContent : ''}`,
+                colors: `${selectedMainColor}${currentPack >= 2 ? ' & ' + selectedSecondColor : ''}${currentPack === 3 ? ' & ' + document.getElementById('selected-third-color-name').textContent : ''}`,
                 shipping: deliveryFee,
                 total,
                 createdAt: new Date().toISOString()
@@ -542,11 +595,140 @@
             window.open(whatsappUrl, '_blank');
         }
 
-        // Initial call on load
-        window.addEventListener('DOMContentLoaded', () => {
+        // Initialize solid color swatches
+        function initSolidColorSwatches() {
+            const container = document.getElementById('solid-color-swatches');
+            if (!container) return;
+
+            STORE_CONFIG.colors.forEach((color, index) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => selectMainColor(color.name, index);
+                btn.className = 'solid-color-btn relative w-10 h-10 rounded-xl border-2 transition-all focus:outline-none';
+                btn.style.backgroundColor = color.hex;
+                btn.title = color.display;
+
+                if (index === 0) {
+                    btn.classList.add('ring-2', 'ring-offset-2', 'ring-amber-600', 'scale-110');
+                } else {
+                    btn.classList.add('border-stone-200', 'hover:border-stone-300');
+                }
+
+                container.appendChild(btn);
+            });
+        }
+
+        // Main Color Selection for Solid Colors
+        function selectMainColor(colorName, index) {
+            selectedMainColor = colorName;
+            document.getElementById('selected-main-color-name').textContent = colorName;
+
+            const buttons = document.querySelectorAll('.solid-color-btn');
+            buttons.forEach((btn, idx) => {
+                if (idx === index) {
+                    btn.classList.add('ring-2', 'ring-offset-2', 'ring-amber-600', 'scale-110');
+                    btn.classList.remove('border-stone-200');
+                } else {
+                    btn.classList.remove('ring-2', 'ring-offset-2', 'ring-amber-600', 'scale-110');
+                    btn.classList.add('border-stone-200');
+                }
+            });
+            updateSummary();
+            updateStickyBottomBar();
+        }
+
+        // Update sticky bottom bar visibility and content
+        let isOrderFormVisible = false;
+
+        function updateStickyBottomBar() {
+            const bar = document.getElementById('sticky-bottom-bar');
+            const heroSection = document.querySelector('main > div:first-child'); // Product gallery section
+
+            if (!bar || !heroSection) return;
+
+            const heroRect = heroSection.getBoundingClientRect();
+            const isPastHero = heroRect.bottom < window.innerHeight * 0.5;
+
+            // Hide if order form is visible or not past hero
+            if (!isPastHero || isOrderFormVisible) {
+                bar.classList.add('hidden', 'translate-y-full');
+                bar.classList.remove('flex');
+            } else {
+                bar.classList.remove('hidden', 'translate-y-full');
+                bar.classList.add('flex');
+            }
+
+            // Update pack info
+            let packText = "";
+            let totalPrice = 0;
+            let shippingStatus = "";
+            let shippingClass = "";
+
+            const city = document.getElementById('customer-city').value;
+            const isCasablanca = city === "Casablanca";
+            const deliveryFee = isCasablanca ? STORE_CONFIG.delivery.casablanca : STORE_CONFIG.delivery.other;
+
+            if (currentPack === 1) {
+                totalPrice = STORE_CONFIG.prices.pack1.promo + deliveryFee;
+                packText = `1x Bonnet - ${STORE_CONFIG.prices.pack1.promo} DH`;
+                if (deliveryFee === 0) {
+                    shippingStatus = "Livraison GRATUITE débloquée !";
+                    shippingClass = "bg-emerald-100 text-emerald-800";
+                } else {
+                    shippingStatus = "Plus qu'1 bonnet pour la livraison gratuite";
+                    shippingClass = "bg-amber-100 text-amber-800";
+                }
+            } else if (currentPack === 2) {
+                totalPrice = STORE_CONFIG.prices.pack2.promo + deliveryFee;
+                packText = `Pack 2 Bonnets - ${STORE_CONFIG.prices.pack2.promo} DH`;
+                shippingStatus = "Livraison GRATUITE débloquée !";
+                shippingClass = "bg-emerald-100 text-emerald-800";
+            } else {
+                totalPrice = 229 + deliveryFee;
+                packText = `Pack 3 Bonnets - 229 DH`;
+                shippingStatus = "Livraison GRATUITE débloquée !";
+                shippingClass = "bg-emerald-100 text-emerald-800";
+            }
+
+            document.getElementById('sticky-pack-info').textContent = `${packText} | Total: ${totalPrice} DH`;
+
+            const shippingEl = document.getElementById('sticky-shipping-status');
+            shippingEl.textContent = shippingStatus;
+            shippingEl.className = `text-[10px] font-medium mt-0.5 px-2 py-0.5 rounded-full inline-block ${shippingClass}`;
+        }
+
+        // Scroll to order form
+        function scrollToOrderForm() {
+            const orderForm = document.getElementById('commander');
+            if (orderForm) {
+                orderForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        // Listen for scroll to show/hide sticky bar
+        window.addEventListener('scroll', () => {
+            if (window.innerWidth <= 768) {
+                updateStickyBottomBar();
+            }
+        }, { passive: true });
+
+        // IntersectionObserver for order form visibility
+        document.addEventListener('DOMContentLoaded', () => {
             updateSummary();
             updateDeliveryBanner();
+            initSolidColorSwatches();
+            updateStickyBottomBar();
+
+            const orderSection = document.getElementById('commander');
+            if (orderSection && 'IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        isOrderFormVisible = entry.isIntersecting;
+                        updateStickyBottomBar();
+                    });
+                }, {
+                    threshold: 0.1
+                });
+                observer.observe(orderSection);
+            }
         });
-    </script>
-</body>
-</html>
