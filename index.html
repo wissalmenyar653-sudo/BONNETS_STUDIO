@@ -350,7 +350,9 @@
 
         // Gallery Image Switcher
         function changeImage(src, index) {
-            document.getElementById('main-image').src = src;
+            const mainImage = document.getElementById('main-image');
+            mainImage.onerror = () => { mainImage.src = 'images/leopard-brun.jpg'; };
+            mainImage.src = src;
             // Update thumbnail borders
             const thumbs = document.querySelectorAll('.thumb-btn');
             thumbs.forEach((btn, idx) => {
