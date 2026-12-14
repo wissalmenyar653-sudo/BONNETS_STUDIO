@@ -657,12 +657,28 @@
 
             const name = document.getElementById('customer-name').value.trim();
             const phone = document.getElementById('customer-phone').value.trim();
-            const city = document.getElementById('customer-city').value;
+            const city = document.getElementById('customer-city').value.trim();
             const address = document.getElementById('customer-address').value.trim();
 
-            // Validate required fields
-            if (!name || !phone) {
-                alert('Veuillez remplir le nom complet et le numéro de téléphone.');
+            // Validate required fields: Name, Phone, City, Address
+            if (!name) {
+                alert('Veuillez entrer votre nom complet.');
+                document.getElementById('customer-name').focus();
+                return;
+            }
+            if (!phone) {
+                alert('Veuillez entrer votre numéro de téléphone / WhatsApp.');
+                document.getElementById('customer-phone').focus();
+                return;
+            }
+            if (!city) {
+                alert('Veuillez sélectionner votre ville.');
+                document.getElementById('customer-city').focus();
+                return;
+            }
+            if (!address) {
+                alert('Veuillez entrer votre adresse de livraison.');
+                document.getElementById('customer-address').focus();
                 return;
             }
 
@@ -729,7 +745,7 @@
             const encodedMessage = encodeURIComponent(message);
             const whatsappUrl = `https://wa.me/${STORE_CONFIG.whatsapp}?text=${encodedMessage}`;
 
-            window.open(whatsappUrl, '_blank');
+            window.location.href = whatsappUrl;
         }
 
         // Initialize solid color swatches
