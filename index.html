@@ -54,7 +54,7 @@
 
     <!-- Top Announcement Bar -->
     <div class="bg-stone-900 text-stone-100 text-xs sm:text-sm py-2 px-4 text-center font-medium tracking-wide">
-        ✨ Livraison gratuite à Casablanca 🚚 | Paiement à la livraison 🇲🇦
+        ✨ Livraison GRATUITE PARTOUT au Maroc 🚚 | Paiement à la livraison 🇲🇦
     </div>
 
     <!-- Header / Navbar -->
@@ -114,7 +114,7 @@
 
 <!-- Live Delivery Cutoff & Stock Urgency Banner -->
                     <div id="delivery-banner" class="mt-3 mb-4 rounded-xl bg-amber-50 border-l-4 border-amber-600 p-3 text-sm text-amber-900 flex items-center gap-2">
-                        <span id="banner-text">Commandez avant 16h pour une livraison demain à Casablanca 🚚</span>
+                        <span id="banner-text">Commandez avant 16h pour une livraison GRATUITE demain 🚚</span>
                         <span id="stock-badge" class="px-2 py-1 rounded text-xs font-medium bg-amber-100 text-amber-800">En stock</span>
                     </div>
 
@@ -352,8 +352,8 @@
                         <div class="text-amber-600 text-[10px] leading-tight">Ouvrez et vérifiez avant de payer</div>
                     </div>
                     <div class="bg-blue-50 border border-blue-200 rounded-xl p-3">
-                        <div class="text-blue-700 font-semibold text-xs mb-1">🚚 Livraison Express 24h–48h</div>
-                        <div class="text-blue-600 text-[10px] leading-tight">Partout au Maroc</div>
+                        <div class="text-blue-700 font-semibold text-xs mb-1">🚚 Livraison GRATUITE</div>
+                        <div class="text-blue-600 text-[10px] leading-tight">Partout au Maroc 24h–48h</div>
                     </div>
                 </div>
 
@@ -412,8 +412,8 @@
                     </svg>
                 </summary>
                 <div class="mt-3 text-sm text-stone-600 leading-relaxed">
-                    <p><strong>Casablanca :</strong> 24h (commandé avant 16h = livré le lendemain).<br>
-                    <strong>Autres villes :</strong> 24h–48h selon la destination.<br>
+                    <p><strong>Partout au Maroc :</strong> 24h–48h (commandé avant 16h = livré le lendemain pour Casablanca).<br>
+                    <strong>Livraison GRATUITE</strong> pour toutes les villes.<br>
                     Vous recevrez un SMS de confirmation avec le créneau de livraison dès que votre commande est expédiée.</p>
                 </div>
             </details>
@@ -464,7 +464,7 @@
             },
             delivery: {
                 casablanca: 0,
-                other: 35
+                other: 0
             },
             paths: [
                 "images/leopard-brun.jpg",
@@ -580,8 +580,7 @@
         // Update Summary Calculations
         function updateSummary() {
             const city = document.getElementById('customer-city').value;
-            const isCasablanca = city === "Casablanca";
-            const deliveryFee = isCasablanca ? STORE_CONFIG.delivery.casablanca : STORE_CONFIG.delivery.other;
+            const deliveryFee = STORE_CONFIG.delivery.other; // Always 0 now
 
             let productPrice = 0;
             let productLabel = "";
@@ -603,13 +602,8 @@
             document.getElementById('summary-product-price').textContent = productPrice + " DH";
 
             const deliveryEl = document.getElementById('summary-delivery-fee');
-            if (deliveryFee === 0) {
-                deliveryEl.textContent = "Gratuit (0 DH)";
-                deliveryEl.className = "font-semibold text-emerald-600";
-            } else {
-                deliveryEl.textContent = deliveryFee + " DH";
-                deliveryEl.className = "font-semibold text-stone-900";
-            }
+            deliveryEl.textContent = "Gratuit (0 DH)";
+            deliveryEl.className = "font-semibold text-emerald-600";
 
             document.getElementById('summary-total-price').textContent = total + " DH";
             updateStickyBottomBar();
@@ -642,9 +636,9 @@
             const stockBadge = document.getElementById('stock-badge');
 
             if (hours < 16) {
-                bannerText.textContent = "Commandez avant 16h pour une livraison demain à Casablanca 🚚";
+                bannerText.textContent = "Commandez avant 16h pour une livraison GRATUITE demain 🚚";
             } else {
-                bannerText.textContent = "Livraison sous 24h à Casablanca";
+                bannerText.textContent = "Livraison GRATUITE sous 24h–48h partout au Maroc";
             }
 
             // Update stock badge based on selected color
@@ -672,8 +666,7 @@
                 return;
             }
 
-            const isCasablanca = city === "Casablanca";
-            const deliveryFee = isCasablanca ? STORE_CONFIG.delivery.casablanca : STORE_CONFIG.delivery.other;
+            const deliveryFee = STORE_CONFIG.delivery.other; // Always 0 now
 
             let productPrice;
             let orderDescription;
@@ -726,7 +719,7 @@
             const message = `Bonjour, je souhaite commander :
 📦 *${orderDescription}*
 💰 Prix : ${productPrice} DH
-🚚 Livraison : ${city} (${deliveryFee === 0 ? 'Gratuit' : deliveryFee + ' DH'})
+🚚 Livraison : ${city} (GRATUIT - 0 DH)
 💳 Total : *${total} DH*
 
 👤 Nom : ${name}
@@ -822,19 +815,13 @@
             let shippingClass = "";
 
             const city = document.getElementById('customer-city').value;
-            const isCasablanca = city === "Casablanca";
-            const deliveryFee = isCasablanca ? STORE_CONFIG.delivery.casablanca : STORE_CONFIG.delivery.other;
+            const deliveryFee = STORE_CONFIG.delivery.other; // Always 0 now
 
             if (currentPack === 1) {
                 totalPrice = STORE_CONFIG.prices.pack1.promo + deliveryFee;
                 packText = `1x Bonnet - ${STORE_CONFIG.prices.pack1.promo} DH`;
-                if (deliveryFee === 0) {
-                    shippingStatus = "Livraison GRATUITE débloquée !";
-                    shippingClass = "bg-emerald-100 text-emerald-800";
-                } else {
-                    shippingStatus = "Plus qu'1 bonnet pour la livraison gratuite";
-                    shippingClass = "bg-amber-100 text-amber-800";
-                }
+                shippingStatus = "Livraison GRATUITE débloquée !";
+                shippingClass = "bg-emerald-100 text-emerald-800";
             } else if (currentPack === 2) {
                 totalPrice = STORE_CONFIG.prices.pack2.promo + deliveryFee;
                 packText = `Pack 2 Bonnets - ${STORE_CONFIG.prices.pack2.promo} DH`;
