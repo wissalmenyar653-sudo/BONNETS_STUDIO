@@ -50,7 +50,7 @@
         body { font-family: 'Plus Jakarta Sans', sans-serif; }
     </style>
 </head>
-<body class="bg-stone-50 text-stone-900 antialiased selection:bg-amber-100 selection:text-amber-900">
+<body class="bg-stone-50 text-stone-900 antialiased selection:bg-amber-100 selection:text-amber-900 overflow-x-hidden">
 
     <!-- Top Announcement Bar -->
     <div class="bg-stone-900 text-stone-100 text-xs sm:text-sm py-2 px-4 text-center font-medium tracking-wide">
@@ -185,10 +185,10 @@
                     <!-- Color Selection - Original Léopard Colors -->
                     <div>
                         <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-2">Couleur principale : <span id="selected-color-name" class="font-normal text-stone-600">Léopard Brun</span></label>
-                        <div class="flex space-x-3" id="color-selectors">
-                            <button type="button" onclick="selectColor('Brun', 'images/leopard-brun.jpg', 0)" class="color-btn w-9 h-9 rounded-full bg-amber-900 border-2 ring-2 ring-offset-2 ring-amber-600 focus:outline-none transition-all" title="Brun"></button>
-                            <button type="button" onclick="selectColor('Blanc', 'images/leopard-blanc.jpg', 1)" class="color-btn w-9 h-9 rounded-full bg-stone-200 border-2 border-stone-300 hover:ring-2 hover:ring-offset-2 hover:ring-stone-400 focus:outline-none transition-all" title="Blanc"></button>
-                            <button type="button" onclick="selectColor('Beige', 'images/leopard-beige.jpg', 2)" class="color-btn w-9 h-9 rounded-full bg-amber-200 border-2 border-amber-300 hover:ring-2 hover:ring-offset-2 hover:ring-amber-400 focus:outline-none transition-all" title="Beige"></button>
+                        <div class="flex space-x-2" id="color-selectors">
+                            <button type="button" onclick="selectColor('Brun', 'images/leopard-brun.jpg', 0)" class="color-btn w-10 h-10 rounded-full bg-amber-900 border-2 ring-2 ring-offset-2 ring-amber-600 focus:outline-none transition-all" title="Brun" style="min-width: 44px; min-height: 44px;"></button>
+                            <button type="button" onclick="selectColor('Blanc', 'images/leopard-blanc.jpg', 1)" class="color-btn w-10 h-10 rounded-full bg-stone-200 border-2 border-stone-300 hover:ring-2 hover:ring-offset-2 hover:ring-stone-400 focus:outline-none transition-all" title="Blanc" style="min-width: 44px; min-height: 44px;"></button>
+                            <button type="button" onclick="selectColor('Beige', 'images/leopard-beige.jpg', 2)" class="color-btn w-10 h-10 rounded-full bg-amber-200 border-2 border-amber-300 hover:ring-2 hover:ring-offset-2 hover:ring-amber-400 focus:outline-none transition-all" title="Beige" style="min-width: 44px; min-height: 44px;"></button>
                         </div>
                     </div>
 
@@ -258,20 +258,20 @@
                     <!-- Second Color Selection for Pack 2 (Hidden by default) -->
                     <div id="second-color-container" class="hidden pt-3 border-t border-stone-100">
                         <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-2">Couleur du 2ème bonnet : <span id="selected-second-color-name" class="font-normal text-stone-600">Léopard Blanc</span></label>
-                        <div class="flex space-x-3" id="second-color-selectors">
-                            <button type="button" onclick="selectSecondColor('Brun', 0)" class="sec-color-btn px-3 py-1.5 rounded-xl border-2 border-stone-200 text-xs font-semibold text-stone-700 hover:border-amber-600 focus:outline-none transition-all">Brun</button>
-                            <button type="button" onclick="selectSecondColor('Blanc', 1)" class="sec-color-btn px-3 py-1.5 rounded-xl border-2 border-amber-600 bg-amber-50 text-xs font-semibold text-amber-900 focus:outline-none transition-all">Blanc</button>
-                            <button type="button" onclick="selectSecondColor('Beige', 2)" class="sec-color-btn px-3 py-1.5 rounded-xl border-2 border-stone-200 text-xs font-semibold text-stone-700 hover:border-amber-600 focus:outline-none transition-all">Beige</button>
+                        <div class="flex space-x-2" id="second-color-selectors">
+                            <button type="button" onclick="selectSecondColor('Brun', 0)" class="sec-color-btn px-2.5 py-1.5 rounded-xl border-2 border-stone-200 text-xs font-semibold text-stone-700 hover:border-amber-600 focus:outline-none transition-all" style="min-width: 44px;">Brun</button>
+                            <button type="button" onclick="selectSecondColor('Blanc', 1)" class="sec-color-btn px-2.5 py-1.5 rounded-xl border-2 border-amber-600 bg-amber-50 text-xs font-semibold text-amber-900 focus:outline-none transition-all" style="min-width: 44px;">Blanc</button>
+                            <button type="button" onclick="selectSecondColor('Beige', 2)" class="sec-color-btn px-2.5 py-1.5 rounded-xl border-2 border-stone-200 text-xs font-semibold text-stone-700 hover:border-amber-600 focus:outline-none transition-all" style="min-width: 44px;">Beige</button>
                         </div>
                     </div>
 
                     <!-- Third Color Selection for Pack 3 (Hidden by default) -->
                     <div id="third-color-container" class="hidden pt-3 border-t border-stone-100">
                         <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-2">Couleur du 3ème bonnet : <span id="selected-third-color-name" class="font-normal text-stone-600">Léopard Blanc</span></label>
-                        <div class="flex space-x-3" id="third-color-selectors">
-                            <button type="button" onclick="selectThirdColor('Brun', 0)" class="sec-color-btn px-3 py-1.5 rounded-xl border-2 border-stone-200 text-xs font-semibold text-stone-700 hover:border-amber-600 focus:outline-none transition-all">Brun</button>
-                            <button type="button" onclick="selectThirdColor('Blanc', 1)" class="sec-color-btn px-3 py-1.5 rounded-xl border-2 border-amber-600 bg-amber-50 text-xs font-semibold text-amber-900 focus:outline-none transition-all">Blanc</button>
-                            <button type="button" onclick="selectThirdColor('Beige', 2)" class="sec-color-btn px-3 py-1.5 rounded-xl border-2 border-stone-200 text-xs font-semibold text-stone-700 hover:border-amber-600 focus:outline-none transition-all">Beige</button>
+                        <div class="flex space-x-2" id="third-color-selectors">
+                            <button type="button" onclick="selectThirdColor('Brun', 0)" class="sec-color-btn px-2.5 py-1.5 rounded-xl border-2 border-stone-200 text-xs font-semibold text-stone-700 hover:border-amber-600 focus:outline-none transition-all" style="min-width: 44px;">Brun</button>
+                            <button type="button" onclick="selectThirdColor('Blanc', 1)" class="sec-color-btn px-2.5 py-1.5 rounded-xl border-2 border-amber-600 bg-amber-50 text-xs font-semibold text-amber-900 focus:outline-none transition-all" style="min-width: 44px;">Blanc</button>
+                            <button type="button" onclick="selectThirdColor('Beige', 2)" class="sec-color-btn px-2.5 py-1.5 rounded-xl border-2 border-stone-200 text-xs font-semibold text-stone-700 hover:border-amber-600 focus:outline-none transition-all" style="min-width: 44px;">Beige</button>
                         </div>
                     </div>
 
@@ -370,7 +370,7 @@
     </main>
 
     <!-- Sticky Mobile Bottom Bar -->
-    <div id="sticky-bottom-bar" class="fixed bottom-0 left-0 right-0 max-w-3xl mx-auto z-50 hidden items-center justify-between px-4 py-3 bg-amber-50/95 backdrop-blur-md border-t border-amber-200 shadow-lg shadow-stone-900/10 rounded-t-2xl transform transition-all duration-300 translate-y-full">
+    <div id="sticky-bottom-bar" class="fixed bottom-0 left-0 right-0 max-w-full z-50 hidden items-center justify-between px-4 py-3 bg-amber-50/95 backdrop-blur-md border-t border-amber-200 shadow-lg shadow-stone-900/10 rounded-t-2xl transform transition-all duration-300 translate-y-full overflow-x-hidden">
         <div class="flex-1 text-left pr-3 min-w-0">
             <div class="text-xs text-amber-600 font-medium truncate">Votre commande</div>
             <div id="sticky-pack-info" class="font-bold text-amber-900 text-sm truncate">1x Bonnet - 99 DH</div>
@@ -741,8 +741,10 @@
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.onclick = () => selectMainColor(color.name, index);
-                btn.className = 'solid-color-btn relative w-10 h-10 rounded-xl border-2 transition-all focus:outline-none';
+                btn.className = 'solid-color-btn relative rounded-xl border-2 transition-all focus:outline-none';
                 btn.style.backgroundColor = color.hex;
+                btn.style.minWidth = '44px';
+                btn.style.minHeight = '44px';
                 btn.title = color.display;
 
                 if (index === 0) {
@@ -778,9 +780,14 @@
                 if (idx === index) {
                     btn.classList.add('ring-2', 'ring-offset-2', 'ring-amber-600', 'scale-110');
                     btn.classList.remove('border-stone-200');
+                    // Ensure touch-friendly minimum size
+                    btn.style.minWidth = '44px';
+                    btn.style.minHeight = '44px';
                 } else {
                     btn.classList.remove('ring-2', 'ring-offset-2', 'ring-amber-600', 'scale-110');
                     btn.classList.add('border-stone-200');
+                    btn.style.minWidth = '';
+                    btn.style.minHeight = '';
                 }
             });
             updateSummary();
