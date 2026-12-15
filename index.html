@@ -320,24 +320,24 @@
                 <!-- Order Calculation Summary Box -->
                 <div class="bg-stone-50 rounded-2xl p-4 sm:p-5 border border-stone-200/60 space-y-2.5">
                     <div class="flex justify-between text-sm text-stone-600">
-                        <span id="summary-product-label">1x Bonnet Fourrure Léopard (Brun)</span>
+                        <span id="summary-product-label">1x Bonnet Fourrure Léopard (Noir Classique)</span>
                         <span id="summary-product-price" class="font-semibold text-stone-900">99 DH</span>
                     </div>
                     <div class="flex justify-between text-sm text-stone-600">
                         <span>Frais de livraison</span>
-                        <span id="summary-delivery-fee" class="font-semibold text-emerald-600">35 DH</span>
+                        <span id="summary-delivery-fee" class="font-semibold text-emerald-600">Gratuit (0 DH)</span>
                     </div>
                     <div class="border-t border-stone-200 pt-2.5 flex justify-between items-center">
                         <span class="font-bold text-stone-900 text-base">Total à payer</span>
-                        <span id="summary-total-price" class="font-extrabold text-xl text-amber-900">134 DH</span>
+                        <span id="summary-total-price" class="font-extrabold text-xl text-amber-900">99 DH</span>
                     </div>
                 </div>
 
-                <!-- Upsell Checkbox: +2nd bonnet for +70 DH when 1 Bonnet selected -->
+                <!-- Upsell Checkbox: +2nd bonnet for +80 DH when 1 Bonnet selected -->
                 <div id="upsell-checkbox" class="mb-4 pt-4 border-t border-stone-100 hidden">
                     <label class="flex items-center space-x-2">
                         <input type="checkbox" id="add-second-bonnet" class="rounded border-amber-600 focus:ring-amber-500" onchange="toggleUpsell(this)">
-                        <span class="text-sm text-stone-700">+ Ajouter un 2ème bonnet pour seulement +70 DH (169 DH total)</span>
+                        <span class="text-sm text-stone-700">+ Ajouter un 2ème bonnet pour seulement +80 DH (179 DH total)</span>
                     </label>
                 </div>
 
@@ -597,7 +597,7 @@
 
         // Update Summary Calculations
         function updateSummary() {
-            const deliveryFee = 35; // Fixed delivery fee in DH
+            const deliveryFee = 0; // Free delivery
 
             let productPrice = 0;
             let productLabel = "";
@@ -619,7 +619,7 @@
             document.getElementById('summary-product-price').textContent = productPrice + " DH";
 
             const deliveryEl = document.getElementById('summary-delivery-fee');
-            deliveryEl.textContent = deliveryFee + " DH";
+            deliveryEl.textContent = "Gratuit (0 DH)";
             deliveryEl.className = "font-semibold text-emerald-600";
 
             document.getElementById('summary-total-price').textContent = total + " DH";
@@ -699,7 +699,7 @@
                 return;
             }
 
-            const deliveryFee = 35; // Fixed delivery fee in DH
+            const deliveryFee = 0; // Free delivery
 
             let productPrice;
             let orderDescription;
@@ -855,21 +855,21 @@
             let shippingClass = "";
 
             const city = document.getElementById('customer-city').value;
-            const deliveryFee = STORE_CONFIG.delivery.other; // Always 0 now
+            const deliveryFee = 0; // Free delivery
 
             if (currentPack === 1) {
-                totalPrice = STORE_CONFIG.prices.pack1.promo + deliveryFee;
-                packText = `1x Bonnet - ${STORE_CONFIG.prices.pack1.promo} DH`;
+                totalPrice = 99 + deliveryFee;
+                packText = `1x Bonnet - 99 DH`;
                 shippingStatus = "Livraison GRATUITE débloquée !";
                 shippingClass = "bg-emerald-100 text-emerald-800";
             } else if (currentPack === 2) {
-                totalPrice = STORE_CONFIG.prices.pack2.promo + deliveryFee;
-                packText = `Pack 2 Bonnets - ${STORE_CONFIG.prices.pack2.promo} DH`;
+                totalPrice = 179 + deliveryFee;
+                packText = `Pack 2 Bonnets - 179 DH`;
                 shippingStatus = "Livraison GRATUITE débloquée !";
                 shippingClass = "bg-emerald-100 text-emerald-800";
             } else {
-                totalPrice = 229 + deliveryFee;
-                packText = `Pack 3 Bonnets - 229 DH`;
+                totalPrice = 249 + deliveryFee;
+                packText = `Pack 3 Bonnets - 249 DH`;
                 shippingStatus = "Livraison GRATUITE débloquée !";
                 shippingClass = "bg-emerald-100 text-emerald-800";
             }
