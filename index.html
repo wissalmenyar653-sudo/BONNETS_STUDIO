@@ -220,25 +220,25 @@
                             </label>
 
                             <!-- Pack 2 -->
-                            <label onclick="setPack(2)" class="pack-card relative flex items-center justify-between p-4 rounded-2xl border-2 border-stone-200 bg-white hover:border-stone-300 cursor-pointer transition-all">
+                            <label onclick="setPack(2)" class="pack-card relative flex items-center justify-between p-4 rounded-2xl border-2 border-amber-600 bg-amber-100 cursor-pointer transition-all">
                                 <div class="flex items-center space-x-3">
                                     <input type="radio" name="pack" value="2" class="text-amber-600 focus:ring-amber-500 h-4 w-4">
                                     <div>
                                         <div class="flex items-center space-x-2">
                                             <span class="font-bold text-stone-900 text-sm">Pack 2 Bonnets</span>
-                                            <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-full">Économisez 29 DH</span>
+                                            <span class="bg-rose-100 text-rose-800 text-[10px] font-bold px-2 py-0.5 rounded-full">Most Popular</span>
                                         </div>
-                                        <span class="block text-xs text-stone-500">Changez de style selon vos envies</span>
+                                        <span class="block text-xs text-stone-500">Choisissez 2 couleurs différentes</span>
                                     </div>
                                 </div>
                                 <div class="text-right">
-                                    <div class="text-amber-900 font-extrabold text-lg">169 DH</div>
+                                    <div class="text-amber-900 font-extrabold text-lg">179 DH</div>
                                     <div class="text-stone-400 text-xs line-through">189 DH</div>
                                 </div>
                             </label>
 
                             <!-- Pack 3 -->
-                            <label onclick="setPack(3)" class="pack-card relative flex items-center justify-between p-4 rounded-2xl border-2 border-amber-600 bg-amber-100 cursor-pointer transition-all">
+                            <label onclick="setPack(3)" class="pack-card relative flex items-center justify-between p-4 rounded-2xl border-2 border-amber-600 bg-amber-50/50 cursor-pointer transition-all">
                                 <div class="flex items-center space-x-3">
                                     <input type="radio" name="pack" value="3" class="text-amber-600 focus:ring-amber-500 h-4 w-4">
                                     <div>
@@ -248,7 +248,7 @@
                                     <span class="text-xs text-stone-500">Économisez 40 DH</span>
                                 </div>
                                 <div class="text-right">
-                                    <div class="text-amber-900 font-extrabold text-lg">229 DH</div>
+                                    <div class="text-amber-900 font-extrabold text-lg">249 DH</div>
                                     <div class="text-stone-400 text-xs line-through">269 DH</div>
                                 </div>
                             </label>
@@ -325,11 +325,11 @@
                     </div>
                     <div class="flex justify-between text-sm text-stone-600">
                         <span>Frais de livraison</span>
-                        <span id="summary-delivery-fee" class="font-semibold text-emerald-600">Gratuit (0 DH)</span>
+                        <span id="summary-delivery-fee" class="font-semibold text-emerald-600">35 DH</span>
                     </div>
                     <div class="border-t border-stone-200 pt-2.5 flex justify-between items-center">
                         <span class="font-bold text-stone-900 text-base">Total à payer</span>
-                        <span id="summary-total-price" class="font-extrabold text-xl text-amber-900">99 DH</span>
+                        <span id="summary-total-price" class="font-extrabold text-xl text-amber-900">134 DH</span>
                     </div>
                 </div>
 
@@ -530,7 +530,25 @@
             selectedSecondColor = colorName;
             document.getElementById('selected-second-color-name').textContent = `Léopard ${colorName}`;
 
-            const buttons = document.querySelectorAll('.sec-color-btn');
+            const buttons = document.querySelectorAll('#second-color-selectors .sec-color-btn');
+            buttons.forEach((btn, idx) => {
+                if (idx === index) {
+                    btn.classList.add('border-amber-600', 'bg-amber-50', 'text-amber-900');
+                    btn.classList.remove('border-stone-200', 'text-stone-700');
+                } else {
+                    btn.classList.remove('border-amber-600', 'bg-amber-50', 'text-amber-900');
+                    btn.classList.add('border-stone-200', 'text-stone-700');
+                }
+            });
+            updateSummary();
+        }
+
+        // Third Color Selection for Pack 3
+        function selectThirdColor(colorName, index) {
+            selectedThirdColor = colorName;
+            document.getElementById('selected-third-color-name').textContent = `Léopard ${colorName}`;
+
+            const buttons = document.querySelectorAll('#third-color-selectors .sec-color-btn');
             buttons.forEach((btn, idx) => {
                 if (idx === index) {
                     btn.classList.add('border-amber-600', 'bg-amber-50', 'text-amber-900');
@@ -579,20 +597,19 @@
 
         // Update Summary Calculations
         function updateSummary() {
-            const city = document.getElementById('customer-city').value;
-            const deliveryFee = STORE_CONFIG.delivery.other; // Always 0 now
+            const deliveryFee = 35; // Fixed delivery fee in DH
 
             let productPrice = 0;
             let productLabel = "";
 
             if (currentPack === 1) {
-                productPrice = STORE_CONFIG.prices.pack1.promo;
+                productPrice = 99;
                 productLabel = `1x ${STORE_CONFIG.brand} (${selectedMainColor})`;
             } else if (currentPack === 2) {
-                productPrice = STORE_CONFIG.prices.pack2.promo;
+                productPrice = 179;
                 productLabel = `Pack 2 Bonnets (${selectedMainColor} + ${selectedSecondColor})`;
             } else {
-                productPrice = 229;
+                productPrice = 249;
                 productLabel = `Pack 3 Bonnets (${selectedMainColor} + ${selectedSecondColor} + ${document.getElementById('selected-third-color-name').textContent})`;
             }
 
@@ -602,7 +619,7 @@
             document.getElementById('summary-product-price').textContent = productPrice + " DH";
 
             const deliveryEl = document.getElementById('summary-delivery-fee');
-            deliveryEl.textContent = "Gratuit (0 DH)";
+            deliveryEl.textContent = deliveryFee + " DH";
             deliveryEl.className = "font-semibold text-emerald-600";
 
             document.getElementById('summary-total-price').textContent = total + " DH";
@@ -682,23 +699,23 @@
                 return;
             }
 
-            const deliveryFee = STORE_CONFIG.delivery.other; // Always 0 now
+            const deliveryFee = 35; // Fixed delivery fee in DH
 
             let productPrice;
             let orderDescription;
             let colorDesc;
 
             if (currentPack === 1) {
-                productPrice = STORE_CONFIG.prices.pack1.promo;
+                productPrice = 99;
                 colorDesc = selectedMainColor;
                 orderDescription = `1x Bonnet ${selectedMainColor}`;
             } else if (currentPack === 2) {
-                productPrice = STORE_CONFIG.prices.pack2.promo;
+                productPrice = 179;
                 colorDesc = `${selectedMainColor} & ${selectedSecondColor}`;
                 orderDescription = `Pack 2 Bonnets (${selectedMainColor} & ${selectedSecondColor})`;
             } else {
                 const thirdColor = document.getElementById('selected-third-color-name').textContent;
-                productPrice = 229;
+                productPrice = 249;
                 colorDesc = `${selectedMainColor} & ${selectedSecondColor} & ${thirdColor}`;
                 orderDescription = `Pack 3 Bonnets (${selectedMainColor} & ${selectedSecondColor} & ${thirdColor})`;
             }
