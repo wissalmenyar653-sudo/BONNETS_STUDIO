@@ -63,19 +63,19 @@
             <div class="flex items-center space-x-2">
                 <span class="text-xl font-extrabold tracking-tight text-espresso-900 font-serif" id="brand-name">BONNETS STUDIO</span>
             </div>
-            <nav class="flex items-center space-x-4">
+            <nav class="flex items-center space-x-4 whitespace-nowrap">
                 <a href="#collection" class="text-espresso-700 hover:text-espresso-900 text-xs sm:text-sm font-semibold transition-colors">La Collection</a>
                 <a href="#savoir-faire" class="text-espresso-700 hover:text-espresso-900 text-xs sm:text-sm font-semibold transition-colors">Savoir-Faire</a>
                 <a href="#lookbook" class="text-espresso-700 hover:text-espresso-900 text-xs sm:text-sm font-semibold transition-colors">Lookbook</a>
                 <a href="#reviews" class="text-espresso-700 hover:text-espresso-900 text-xs sm:text-sm font-semibold transition-colors">Avis Clients</a>
                 <a href="#faq" class="text-espresso-700 hover:text-espresso-900 text-xs sm:text-sm font-semibold transition-colors">FAQ</a>
             </nav>
-            <a href="#commander" class="bg-espresso-600 hover:bg-espresso-700 text-espresso-50 text-xs sm:text-sm font-semibold px-4 py-2 rounded-full shadow-sm transition-all transform active:scale-95">Commander — 99 DH</a>
+            <a href="#commander" class="bg-espresso-600 hover:bg-espresso-700 text-espresso-50 text-xs sm:text-sm font-semibold px-4 py-2 rounded-full shadow-sm transition-all transform active:scale-95 whitespace-nowrap">Commander — 99 DH</a>
         </div>
     </header>
 
     <!-- 2. Full-Screen Editorial Hero Section -->
-    <section class="relative">
+    <section id="collection" class="relative" style="scroll-margin-top: 6rem;">
         <div class="absolute inset-0 bg-amber-50 opacity-30" aria-hidden="true"></div>
         <div class="relative max-w-3xl mx-auto px-4 py-24">
             <div class="flex flex-col md:flex-row items-center justify-between">
@@ -89,7 +89,7 @@
                             Nos bonnets en faux-fur ultra-doux et doublure en polaire thermique vous enveloppent avec une chaleur naturelle. Conçus pour sublimer votre style hivernal, ils allient luxe et confort sans compromis.
                         </p>
                         <div class="mt-6 flex items-center space-x-4">
-                            <button class="bg-espresso-600 hover:bg-espresso-700 text-espresso-50 text-lg font-semibold py-3 px-8 rounded-full shadow-lg transition-all transform hover:scale-105 focus:outline-none">
+                            <button onclick="scrollToOrderForm()" class="bg-espresso-600 hover:bg-espresso-700 text-espresso-50 text-lg font-semibold py-3 px-8 rounded-full shadow-lg transition-all transform hover:scale-105 focus:outline-none whitespace-nowrap">
                                 Choisir Mon Pack
                             </button>
                             <button class="bg-transparent hover:bg-espresso-50 text-stone-700 border border-espresso-200/40 hover:border-espresso-600 py-3 px-8 rounded-full shadow-sm transition-all transform hover:scale-105 focus:outline-none">
@@ -139,7 +139,7 @@
     </section>
 
     <!-- 4. "L'Expérience Bonnets Studio" - Craftsmanship & Quality Section -->
-    <section class="mt-16">
+    <section id="savoir-faire" class="mt-16" style="scroll-margin-top: 6rem;">
         <div class="max-w-3xl mx-auto px-4 py-16">
             <h2 class="text-3xl sm:text-4xl font-bold text-stone-900 text-center mb-12">L'Expérience Bonnets Studio</h2>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
@@ -175,7 +175,7 @@
     </section>
 
     <!-- 5. Interactive Atelier Configurator & Bundle Builder -->
-    <section class="mt-16 bg-amber-50">
+    <section id="commander" class="mt-16 bg-amber-50" style="scroll-margin-top: 6rem;">
         <div class="max-w-3xl mx-auto px-4 py-16">
             <h2 class="text-3xl sm:text-4xl font-bold text-stone-900 text-center mb-12">Atelier Configurateur</h2>
             <div class="flex flex-col md:flex-row">
@@ -310,37 +310,46 @@
     </section>
 
     <!-- 6. Editorial Lookbook / "Comment le Porter" Showcase -->
-    <section class="mt-16">
+    <section id="lookbook" class="mt-16">
         <div class="max-w-3xl mx-auto px-4 py-16">
             <h2 class="text-3xl sm:text-4xl font-bold text-stone-900 text-center mb-12">Comment le Porter</h2>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div class="bg-white rounded-3xl shadow-sm p-8">
-                    <h3 class="text-xl font-bold text-stone-900 mb-3">Chic Urbain — Casablanca</h3>
-                    <p class="text-stone-600 text-sm">Découvrez comment associer notre bonnet léopard à une veste en cuir pour un look urbain sophistiqué.</p>
-                    <button class="mt-4 bg-espresso-600 hover:bg-espresso-700 text-espresso-50 text-lg font-semibold py-3 px-6 rounded-full transition-all">
-                        Commander ce Style
-                    </button>
+                <div class="bg-white rounded-3xl shadow-sm overflow-hidden">
+                    <img src="images/leopard-brun.jpg" alt="Chic Urbain — Casablanca" class="w-full h-48 object-cover">
+                    <div class="p-8">
+                        <h3 class="text-xl font-bold text-stone-900 mb-3">Chic Urbain — Casablanca</h3>
+                        <p class="text-stone-600 text-sm mb-4">Découvrez comment associer notre bonnet léopard à une veste en cuir pour un look urbain sophistiqué.</p>
+                        <button onclick="scrollToOrderForm()" class="w-full bg-espresso-600 hover:bg-espresso-700 text-espresso-50 text-lg font-semibold py-3 px-6 rounded-full transition-all whitespace-nowrap">
+                            Commander ce Style
+                        </button>
+                    </div>
                 </div>
-                <div class="bg-white rounded-3xl shadow-sm p-8">
-                    <h3 class="text-xl font-bold text-stone-900 mb-3">Évasion Hivernale — Marrakech & Ifrane</h3>
-                    <p class="text-stone-600 text-sm">Profitez de l'élégance sauvage dans les paysages enchanteurs du Sud marocain.</p>
-                    <button class="mt-4 bg-espresso-600 hover:bg-espresso-700 text-espresso-50 text-lg font-semibold py-3 px-6 rounded-full transition-all">
-                        Commander ce Style
-                    </button>
+                <div class="bg-white rounded-3xl shadow-sm overflow-hidden">
+                    <img src="images/leopard-blanc.jpg" alt="Évasion Hivernale — Marrakech & Ifrane" class="w-full h-48 object-cover">
+                    <div class="p-8">
+                        <h3 class="text-xl font-bold text-stone-900 mb-3">Évasion Hivernale — Marrakech & Ifrane</h3>
+                        <p class="text-stone-600 text-sm mb-4">Profitez de l'élégance sauvage dans les paysages enchanteurs du Sud marocain.</p>
+                        <button onclick="scrollToOrderForm()" class="w-full bg-espresso-600 hover:bg-espresso-700 text-espresso-50 text-lg font-semibold py-3 px-6 rounded-full transition-all whitespace-nowrap">
+                            Commander ce Style
+                        </button>
+                    </div>
                 </div>
-                <div class="bg-white rounded-3xl shadow-sm p-8">
-                    <h3 class="text-xl font-bold text-stone-900 mb-3">Cadeau d'Hiver Parfait</h3>
-                    <p class="text-stone-600 text-sm">Offrez le luxe hivernal avec nos bonnets haut de gamme.</p>
-                    <button class="mt-4 bg-espresso-600 hover:bg-espresso-700 text-espresso-50 text-lg font-semibold py-3 px-6 rounded-full transition-all">
-                        Commander ce Style
-                    </button>
+                <div class="bg-white rounded-3xl shadow-sm overflow-hidden">
+                    <img src="images/leopard-beige.jpg" alt="Cadeau d'Hiver Parfait" class="w-full h-48 object-cover">
+                    <div class="p-8">
+                        <h3 class="text-xl font-bold text-stone-900 mb-3">Cadeau d'Hiver Parfait</h3>
+                        <p class="text-stone-600 text-sm mb-4">Offrez le luxe hivernal avec nos bonnets haut de gamme.</p>
+                        <button onclick="scrollToOrderForm()" class="w-full bg-espresso-600 hover:bg-espresso-700 text-espresso-50 text-lg font-semibold py-3 px-6 rounded-full transition-all whitespace-nowrap">
+                            Commander ce Style
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- 7. Verified Moroccan Customer Reviews & Social Proof Wall -->
-    <section class="mt-16">
+    <section id="reviews" class="mt-16" style="scroll-margin-top: 6rem;">
         <div class="max-w-3xl mx-auto px-4 py-16">
             <h2 class="text-3xl sm:text-4xl font-bold text-stone-900 text-center mb-8">4.9 / 5 • Avis de nos clientes (COD vérifié)</h2>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -403,7 +412,7 @@
     </section>
 
     <!-- 8. Clean Accordion FAQ & Dark Espresso Brand Footer -->
-    <section class="mt-16">
+    <section id="faq" class="mt-16" style="scroll-margin-top: 6rem;">
         <div class="max-w-3xl mx-auto px-4 py-12">
             <h2 class="text-3xl sm:text-4xl font-bold text-stone-900 text-center mb-8">Questions fréquentes</h2>
             <div class="space-y-3" id="faq-container">
@@ -539,7 +548,7 @@
         // Color Selection
         function selectColor(colorName, imageSrc, imageIndex) {
             selectedColor = colorName;
-            document.getElementById('selected-color-name').textContent = `Léopard ${colorName}`;
+            selectedMainColor = `Léopard ${colorName}`;
             changeImage(imageSrc, imageIndex);
 
             // Highlight color buttons
@@ -701,7 +710,7 @@
             }
 
             // Update stock badge based on selected color
-            const selectedColor = document.getElementById('selected-color-name').textContent;
+            const selectedColor = selectedMainColor;
             if (selectedColor.includes('Blanc')) {
                 stockBadge.textContent = "Stock limité";
                 stockBadge.className = "px-2 py-1 rounded text-xs font-medium bg-amber-100 text-amber-800";
@@ -844,7 +853,7 @@
         // Main Color Selection for Solid Colors
         function selectMainColor(colorName, index) {
             selectedMainColor = colorName;
-            document.getElementById('selected-main-color-name').textContent = colorName;
+            selectedMainColor = colorName;
 
             // Map solid colors to product images
             const colorImageMap = {
