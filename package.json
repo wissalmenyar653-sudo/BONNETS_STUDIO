@@ -8,6 +8,7 @@
     "build": "echo 'Build complete'"
   },
   "dependencies": {
-    "@netlify/blobs": "^2.0.0"
+    "@netlify/blobs": "^2.0.0",
+    "@vercel/analytics": "^2.0.1"
   }
 }
