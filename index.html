@@ -298,12 +298,50 @@
                         </div>
                         <p class="text-[11px] text-stone-500 text-center leading-tight">✅ Payez uniquement à la réception • 📦 Ouvrez et vérifiez avant de payer • 🚚 Livraison 24h–48h partout au Maroc</p>
                     </div>
-                    <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 px-6 rounded-2xl shadow-lg shadow-emerald-600/20 flex items-center justify-center space-x-3 transition-all transform active:scale-[0.99]">
-                        <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
-                            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.666.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
-                        </svg>
-                        <span>Commander via WhatsApp</span>
-                    </button>
+                    <form id="order-form" onsubmit="handleWhatsAppOrder(event)">
+                        <div class="space-y-4 mb-6 pt-4 border-t border-stone-200">
+                            <h3 class="text-lg font-semibold text-stone-900">Informations de livraison</h3>
+                            <div>
+                                <label for="customer-name" class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1">Nom complet *</label>
+                                <input type="text" id="customer-name" name="customer-name" placeholder="Votre nom complet" class="w-full px-4 py-3 rounded-xl border border-stone-200 focus:border-amber-600 focus:ring-2 focus:ring-amber-200 focus:outline-none transition-all" required>
+                            </div>
+                            <div>
+                                <label for="customer-phone" class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1">Téléphone / WhatsApp *</label>
+                                <input type="tel" id="customer-phone" name="customer-phone" placeholder="+212 6 XX XX XX XX" class="w-full px-4 py-3 rounded-xl border border-stone-200 focus:border-amber-600 focus:ring-2 focus:ring-amber-200 focus:outline-none transition-all" required>
+                            </div>
+                            <div>
+                                <label for="customer-city" class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1">Ville *</label>
+                                <select id="customer-city" name="customer-city" class="w-full px-4 py-3 rounded-xl border border-stone-200 focus:border-amber-600 focus:ring-2 focus:ring-amber-200 focus:outline-none transition-all" required>
+                                    <option value="">Sélectionnez votre ville</option>
+                                    <option value="Casablanca">Casablanca</option>
+                                    <option value="Rabat">Rabat</option>
+                                    <option value="Marrakech">Marrakech</option>
+                                    <option value="Fès">Fès</option>
+                                    <option value="Tanger">Tanger</option>
+                                    <option value="Agadir">Agadir</option>
+                                    <option value="Meknès">Meknès</option>
+                                    <option value="Oujda">Oujda</option>
+                                    <option value="Kénitra">Kénitra</option>
+                                    <option value="Tétouan">Tétouan</option>
+                                    <option value="Autre">Autre ville</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="customer-neighborhood" class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1">Quartier / Note de livraison *</label>
+                                <input type="text" id="customer-neighborhood" name="customer-neighborhood" placeholder="Ex: Maarif, Gauthier, Centre-ville..." class="w-full px-4 py-3 rounded-xl border border-stone-200 focus:border-amber-600 focus:ring-2 focus:ring-amber-200 focus:outline-none transition-all" required>
+                            </div>
+                            <div>
+                                <label for="customer-address" class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1">Adresse complète *</label>
+                                <textarea id="customer-address" name="customer-address" rows="2" placeholder="Numéro, rue, résidence, étage..." class="w-full px-4 py-3 rounded-xl border border-stone-200 focus:border-amber-600 focus:ring-2 focus:ring-amber-200 focus:outline-none transition-all resize-none" required></textarea>
+                            </div>
+                        </div>
+                        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 px-6 rounded-2xl shadow-lg shadow-emerald-600/20 flex items-center justify-center space-x-3 transition-all transform active:scale-[0.99]">
+                            <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+                                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.666.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+                            </svg>
+                            <span>Commander via WhatsApp</span>
+                        </button>
+                    </form>
                 </div>
             </div>
         </div>
@@ -697,29 +735,6 @@
             updateSummary();
         }
 
-        function updateDeliveryBanner() {
-            const now = new Date();
-            const hours = now.getHours();
-            const bannerText = document.getElementById('banner-text');
-            const stockBadge = document.getElementById('stock-badge');
-
-            if (hours < 16) {
-                bannerText.textContent = "Commandez avant 16h pour une livraison GRATUITE demain 🚚";
-            } else {
-                bannerText.textContent = "Livraison GRATUITE sous 24h–48h partout au Maroc";
-            }
-
-            // Update stock badge based on selected color
-            const selectedColor = selectedMainColor;
-            if (selectedColor.includes('Blanc')) {
-                stockBadge.textContent = "Stock limité";
-                stockBadge.className = "px-2 py-1 rounded text-xs font-medium bg-amber-100 text-amber-800";
-            } else {
-                stockBadge.textContent = "En stock";
-                stockBadge.className = "px-2 py-1 rounded text-xs font-medium bg-green-100 text-green-800";
-            }
-        }
-
         async function handleWhatsAppOrder(event) {
             event.preventDefault();
 
@@ -825,68 +840,6 @@
             window.location.href = whatsappUrl;
         }
 
-        // New solid color selector functionality
-        function initSolidColorSwatches() {
-            const container = document.getElementById('solid-color-swatches');
-            if (!container) return;
-
-            STORE_CONFIG.colors.forEach((color, index) => {
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.onclick = () => selectMainColor(color.name, index);
-                btn.className = 'solid-color-btn relative rounded-xl border-2 transition-all focus:outline-none';
-                btn.style.backgroundColor = color.hex;
-                btn.style.minWidth = '44px';
-                btn.style.minHeight = '44px';
-                btn.title = color.display;
-
-                if (index === 0) {
-                    btn.classList.add('ring-2', 'ring-offset-2', 'ring-amber-600', 'scale-110');
-                } else {
-                    btn.classList.add('border-stone-200', 'hover:border-stone-300');
-                }
-
-                container.appendChild(btn);
-            });
-        }
-
-        // Main Color Selection for Solid Colors
-        function selectMainColor(colorName, index) {
-            selectedMainColor = colorName;
-            selectedMainColor = colorName;
-
-            // Map solid colors to product images
-            const colorImageMap = {
-                "Noir Classique": "images/leopard-brun.jpg",
-                "Beige Sable": "images/leopard-beige.jpg",
-                "Gris Anthracite": "images/leopard-brun.jpg",
-                "Marron Chocolat": "images/leopard-brun.jpg"
-            };
-
-            const imageSrc = colorImageMap[colorName];
-            if (imageSrc) {
-                changeImage(imageSrc, -1); // -1 to avoid highlighting any leopard thumbnail
-            }
-
-            const buttons = document.querySelectorAll('.solid-color-btn');
-            buttons.forEach((btn, idx) => {
-                if (idx === index) {
-                    btn.classList.add('ring-2', 'ring-offset-2', 'ring-amber-600', 'scale-110');
-                    btn.classList.remove('border-stone-200');
-                    // Ensure touch-friendly minimum size
-                    btn.style.minWidth = '44px';
-                    btn.style.minHeight = '44px';
-                } else {
-                    btn.classList.remove('ring-2', 'ring-offset-2', 'ring-amber-600', 'scale-110');
-                    btn.classList.add('border-stone-200');
-                    btn.style.minWidth = '';
-                    btn.style.minHeight = '';
-                }
-            });
-            updateSummary();
-            updateStickyBottomBar();
-        }
-
         // Update sticky bottom bar visibility and content
         let isOrderFormVisible = false;
 
@@ -967,8 +920,6 @@
         // IntersectionObserver for order form visibility
         document.addEventListener('DOMContentLoaded', () => {
             updateSummary();
-            updateDeliveryBanner();
-            initSolidColorSwatches();
             updateStickyBottomBar();
 
             const orderSection = document.getElementById('commander');
