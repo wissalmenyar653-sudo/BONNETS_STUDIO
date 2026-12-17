@@ -66,15 +66,22 @@
                 <span class="text-xl font-extrabold tracking-tight text-espresso-900 font-serif" id="brand-name">BONNETS STUDIO</span>
             </div>
             <nav class="flex items-center space-x-4 whitespace-nowrap">
-                <a href="#collection" class="text-espresso-700 hover:text-espresso-900 text-xs sm:text-sm font-semibold transition-colors">La Collection</a>
-                <a href="#savoir-faire" class="text-espresso-700 hover:text-espresso-900 text-xs sm:text-sm font-semibold transition-colors">Savoir-Faire</a>
-                <a href="#lookbook" class="text-espresso-700 hover:text-espresso-900 text-xs sm:text-sm font-semibold transition-colors">Lookbook</a>
-                <a href="#reviews" class="text-espresso-700 hover:text-espresso-900 text-xs sm:text-sm font-semibold transition-colors">Avis Clients</a>
-                <a href="#faq" class="text-espresso-700 hover:text-espresso-900 text-xs sm:text-sm font-semibold transition-colors">FAQ</a>
+                <a href="#collection" class="relative text-espresso-700 hover:text-espresso-900 text-xs sm:text-sm font-semibold transition-colors after:content-after after:absolute after:left-0 after:bottom-[-1px] after:w-0 after:h-0.5 after:bg-amber-600 after:transition-all after:duration-300">La Collection</a>
+                <a href="#savoir-faire" class="relative text-espresso-700 hover:text-espresso-900 text-xs sm:text-sm font-semibold transition-colors after:content-after after:absolute after:left-0 after:bottom-[-1px] after:w-0 after:h-0.5 after:bg-amber-600 after:transition-all after:duration-300">Savoir-Faire</a>
+                <a href="#lookbook" class="relative text-espresso-700 hover:text-espresso-900 text-xs sm:text-sm font-semibold transition-colors after:content-after after:absolute after:left-0 after:bottom-[-1px] after:w-0 after:h-0.5 after:bg-amber-600 after:transition-all after:duration-300">Lookbook</a>
+                <a href="#reviews" class="relative text-espresso-700 hover:text-espresso-900 text-xs sm:text-sm font-semibold transition-colors after:content-after after:absolute after:left-0 after:bottom-[-1px] after:w-0 after:h-0.5 after:bg-amber-600 after:transition-all after:duration-300">Avis Clients</a>
+                <a href="#faq" class="relative text-espresso-700 hover:text-espresso-900 text-xs sm:text-sm font-semibold transition-colors after:content-after after:absolute after:left-0 after:bottom-[-1px] after:w-0 after:h-0.5 after:bg-amber-600 after:transition-all after:duration-300">FAQ</a>
+                <a href="#gifts" class="relative text-espresso-700 hover:text-amber-600 text-xs sm:text-sm font-semibold transition-colors after:content-after after:absolute after:left-0 after:bottom-[-1px] after:w-0 after:h-0.5 after:bg-amber-600 after:transition-all after:duration-300 after:scale-125" id="gifts-tab">Gifts Collection</a>
             </nav>
             <a href="#commander" class="bg-espresso-600 hover:bg-espresso-700 text-espresso-50 text-xs sm:text-sm font-semibold px-4 py-2 rounded-full shadow-sm transition-all transform active:scale-95 whitespace-nowrap">Commander — 99 DH</a>
         </div>
     </header>
+
+    <!-- Tab Toggle Container -->
+    <div id="tab-toggle-container" class="mt-6 flex items-center space-x-4">
+        <button id="Bonnets-tab" class="tab-btn bg-white hover:bg-amber-50 text-stone-700 font-medium px-4 py-2 rounded-full border border-stone-200 focus:outline-none focus:ring-2 focus:ring-amber-500 active:scale-105 transition-all" role="tab" aria-selected="true" aria-controls="section: Bonnets">Bonnets</button>
+        <button id="gifts-tab-btn" class="tab-btn bg-white hover:bg-amber-100 text-amber-800 font-medium px-4 py-2 rounded-full border border-amber-300 focus:outline-none focus:ring-2 focus:ring-amber-500 active:scale-105 transition-all" role="tab" aria-selected="false" aria-controls="gifts-section">Gifts Collection &amp; New Arrivals</button>
+    </div>
 
     <!-- 2. Full-Screen Editorial Hero Section -->
     <section id="collection" class="relative" style="scroll-margin-top: 6rem;">
@@ -506,10 +513,83 @@
         </div>
     </section>
 
+    <!-- Gifts Collection & New Arrivals Section -->
+    <section id="gifts" class="py-12 md:py-20 lg:py-24">
+        <div class="max-w-3xl mx-auto px-4">
+            <div class="tab-content" id="gifts-content">
+                <div id="Bonnets-view" class="hidden">
+                    <!-- Bonnets content will be shown here -->
+                </div>
+                <div id="gifts-view" class="space-y-8">
+                    <!-- Hello Kitty Plush -->
+                    <div class="gift-card bg-white rounded-2xl border border-stone-200 p-6 shadow-sm hover:border-amber-500 transition-all cursor-pointer">
+                        <div class="gift-image mb-4">
+                            <img src="./images%202/hello-kitty.jpg" alt="Hello Kitty" class="w-full h-48 object-cover rounded-t-xl">
+                        </div>
+                        <div class="gift-info text-center">
+                            <h3 class="gift-name text-amber-600 font-bold text-lg mb-2">Hello Kitty</h3>
+                            <p class="gift-price text-stone-600 text-xl font-medium">99 DH</p>
+                            <div class="quantity-controls mt-4 flex justify-center space-x-2">
+                                <button class="qty-btn minus text-stone-500 minus sign">-</button>
+                                <input type="number" id="hello-kitty-qty" min="1" max="10" value="1" class="qty-input w-14 border border-stone-300 rounded px-2 py-1 text-center">
+                                <button class="qty-btn plus text-stone-500 plus sign">+</button>
+                            </div>
+                            <button class="gift-order w-full mt-3 bg-amber-600 hover:bg-amber-700 text-amber-50 text-sm font-medium py-2.5 rounded-full transition-all" onclick="orderGift('hello-kitty', 99)">
+                                Commander avec WhatsApp
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Patrick Star Plush -->
+                    <div class="gift-card bg-white rounded-2xl border border-stone-200 p-6 shadow-sm hover:border-amber-500 transition-all cursor-pointer">
+                        <div class="gift-image mb-4">
+                            <img src="./images%202/patrick-star.jpg" alt="Patrick Star" class="w-full h-48 object-cover rounded-t-xl">
+                        </div>
+                        <div class="gift-info text-center">
+                            <h3 class="gift-name text-amber-600 font-bold text-lg mb-2">Patrick Star</h3>
+                            <p class="gift-price text-stone-600 text-xl font-medium">149 DH</p>
+                            <div class="quantity-controls mt-4 flex justify-center space-x-2">
+                                <button class="qty-btn minus text-stone-500 minus sign">-</button>
+                                <input type="number" id="patrick-star-qty" min="1" max="10" value="1" class="qty-input w-14 border border-stone-300 rounded px-2 py-1 text-center">
+                                <button class="qty-btn plus text-stone-500 plus sign">+</button>
+                            </div>
+                            <button class="gift-order w-full mt-3 bg-amber-600 hover:bg-amber-700 text-amber-50 text-sm font-medium py-2.5 rounded-full transition-all" onclick="orderGift('patrick-star', 149)">
+                                Commander avec WhatsApp
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Stitch Plush -->
+                    <div class="gift-card bg-white rounded-2xl border border-stone-200 p-6 shadow-sm hover:border-amber-500 transition-all cursor-pointer">
+                        <div class="gift-image mb-4">
+                            <img src="./images%202/stitch.jpg" alt="Stitch" class="w-full h-48 object-cover rounded-t-xl">
+                        </div>
+                        <div class="gift-info text-center">
+                            <h3 class="gift-name text-amber-600 font-bold text-lg mb-2">Stitch</h3>
+                            <p class="gift-price text-stone-600 text-xl font-medium">119 DH</p>
+                            <div class="quantity-controls mt-4 flex justify-center space-x-2">
+                                <button class="qty-btn minus text-stone-500 minus sign">-</button>
+                                <input type="number" id="stitch-qty" min="1" max="10" value="1" class="qty-input w-14 border border-stone-300 rounded px-2 py-1 text-center">
+                                <button class="qty-btn plus text-stone-500 plus sign">+</button>
+                            </div>
+                            <button class="gift-order w-full mt-3 bg-amber-600 hover:bg-amber-700 text-amber-50 text-sm font-medium py-2.5 rounded-full transition-all" onclick="orderGift('stitch', 119)">
+                                Commander avec WhatsApp
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <footer class="max-w-3xl mx-auto px-4 py-8 text-center text-xs text-stone-500 space-y-2">
         <p>© 2026 Bonnet Fourrure Léopard - Tous droits réservés 🇲🇦</p>
         <p>Paiement sécurisé à la réception de votre commande</p>
     </footer>
+
+    <!-- Tab Toggle Container -->
+    <div class="mt-6 flex items-center space-x-4">
+    </div>
 
     <!-- Sticky Bottom Bar (Mobile) -->
     <div id="sticky-bottom-bar" class="fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-stone-200 shadow-2xl hidden translate-y-full md:hidden transition-all duration-300 flex flex-col">
@@ -937,6 +1017,64 @@
                 observer.observe(orderSection);
             }
         });
-    </script>
-</body>
-</html>
+
+        // Tab switching logic
+        function switchTab(tabName) {
+            const bonnetsView = document.getElementById('Bonnets-view');
+            const giftsView = document.getElementById('gifts-view');
+            const bonnetsTab = document.getElementById('Bonnets-tab');
+            const giftsTab = document.getElementById('gifts-tab-btn');
+
+            if (tabName === 'gifts') {
+                // Show Gifts Collection, hide Bonnets
+                bonnetsView.classList.add('hidden');
+                bonnetsView.classList.remove('block');
+                giftsView.classList.remove('hidden');
+                giftsView.classList.add('block');
+
+                // Update tab states
+                bonnetsTab.setAttribute('aria-selected', 'false');
+                giftsTab.setAttribute('aria-selected', 'true');
+            } else {
+                // Show Bonnets, hide Gifts Collection
+                bonnetsView.classList.remove('hidden');
+                bonnetsView.classList.add('block');
+                giftsView.classList.add('hidden');
+                giftsView.classList.remove('block');
+
+                // Update tab states
+                bonnetsTab.setAttribute('aria-selected', 'true');
+                giftsTab.setAttribute('aria-selected', 'false');
+            }
+        }
+
+        // Initialize: Bonnets tab active on load
+        document.getElementById('Bonnets-tab').setAttribute('aria-selected', 'true');
+        document.getElementById('gifts-tab-btn').setAttribute('aria-selected', 'false');
+
+        // WhatsApp order generation for gifts
+        function orderGift(giftName, price) {
+            const qtyInput = document.getElementById(`${giftName}-qty`);
+            const qty = parseInt(qtyInput?.value) || 1;
+            const total = price * qty;
+
+            const name = prompt(`Entrez votre nom complet pour commander ${giftName} (Quantité: ${qty}):`);
+            if (!name) return;
+
+            const phone = prompt(`Entrez votre numéro de téléphone / WhatsApp:`);
+            if (!phone) return;
+
+            const city = prompt(`Sélectionnez votre ville:`);
+            if (!city) return;
+
+            const address = prompt(`Entrez votre adresse complète:`);
+            if (!address) return;
+
+            const neighborhood = prompt(`Entrez votre quartier ou note de livraison:`);
+            if (!neighborhood) return;
+
+            const encodedMessage = encodeURIComponent(`Bonjour, je souhaite commander ${giftName} × ${qty} : 💰 Prix : ${price} DH × ${qty} = ${total} DH 🚚 Livraison : ${city} (GRATUIT - 0 DH) 👤 Nom : ${name} 📞 Tél : ${phone} 📍 Adresse : ${address} 🏘️ Quartier/Note : ${neighborhood}, ${city}`);
+
+            const whatsappUrl = `https://wa.me/${STORE_CONFIG.whatsapp}?text=${encodedMessage}`;
+            window.location.href = whatsappUrl;
+        }
