@@ -1,0 +1,1 @@
+- [logo-favicon](memory/logo-favicon.md) — added favicon and updated header brand with logo.png
