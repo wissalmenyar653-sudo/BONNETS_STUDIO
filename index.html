@@ -370,7 +370,7 @@
                     <div class="p-8">
                         <h3 class="text-xl font-bold text-stone-900 mb-3">Chic Urbain — Casablanca</h3>
                         <p class="text-stone-600 text-sm mb-4">Découvrez comment associer notre bonnet léopard à une veste en cuir pour un look urbain sophistiqué.</p>
-                        <button onclick="scrollToOrderForm()" class="w-full bg-espresso-600 hover:bg-espresso-700 text-espresso-50 text-lg font-semibold py-3 px-6 rounded-full transition-all whitespace-nowrap">
+                        <button onclick="scrollToOrderForm('Brun')" class="w-full bg-espresso-600 hover:bg-espresso-700 text-espresso-50 text-lg font-semibold py-3 px-6 rounded-full transition-all whitespace-nowrap flex items-center justify-center">
                             Commander ce Style
                         </button>
                     </div>
@@ -380,7 +380,7 @@
                     <div class="p-8">
                         <h3 class="text-xl font-bold text-stone-900 mb-3">Évasion Hivernale — Marrakech & Ifrane</h3>
                         <p class="text-stone-600 text-sm mb-4">Profitez de l'élégance sauvage dans les paysages enchanteurs du Sud marocain.</p>
-                        <button onclick="scrollToOrderForm()" class="w-full bg-espresso-600 hover:bg-espresso-700 text-espresso-50 text-lg font-semibold py-3 px-6 rounded-full transition-all whitespace-nowrap">
+                        <button onclick="scrollToOrderForm('Blanc')" class="w-full bg-espresso-600 hover:bg-espresso-700 text-espresso-50 text-lg font-semibold py-3 px-6 rounded-full transition-all whitespace-nowrap flex items-center justify-center">
                             Commander ce Style
                         </button>
                     </div>
@@ -390,7 +390,7 @@
                     <div class="p-8">
                         <h3 class="text-xl font-bold text-stone-900 mb-3">Cadeau d'Hiver Parfait</h3>
                         <p class="text-stone-600 text-sm mb-4">Offrez le luxe hivernal avec nos bonnets haut de gamme.</p>
-                        <button onclick="scrollToOrderForm()" class="w-full bg-espresso-600 hover:bg-espresso-700 text-espresso-50 text-lg font-semibold py-3 px-6 rounded-full transition-all whitespace-nowrap">
+                        <button onclick="scrollToOrderForm('Beige')" class="w-full bg-espresso-600 hover:bg-espresso-700 text-espresso-50 text-lg font-semibold py-3 px-6 rounded-full transition-all whitespace-nowrap flex items-center justify-center">
                             Commander ce Style
                         </button>
                     </div>
@@ -995,11 +995,19 @@
             shippingEl.className = `text-[10px] font-medium mt-0.5 px-2 py-0.5 rounded-full inline-block ${shippingClass}`;
         }
 
-        // Scroll to order form
-        function scrollToOrderForm() {
+        // Scroll to order form with optional color pre-selection
+        function scrollToOrderForm(colorName) {
             const orderForm = document.getElementById('commander');
             if (orderForm) {
                 orderForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            // Pre-select color if provided
+            if (colorName) {
+                const colorNames = ['Brun', 'Blanc', 'Beige'];
+                const index = colorNames.indexOf(colorName);
+                if (index !== -1) {
+                    changeImage(`images/leopard-${colorName.toLowerCase()}.jpg`, index);
+                }
             }
         }
 
