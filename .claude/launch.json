@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "winter-shop",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "3006"],
+      "port": 3006,
+      "url": "http://localhost:3006"
+    }
+  ]
+}
