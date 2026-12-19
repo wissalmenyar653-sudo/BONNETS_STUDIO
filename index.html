@@ -1,4 +1,4 @@
-Ôªø<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="fr" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
@@ -52,37 +52,95 @@
         .font-serif { font-family: 'Cormorant Garamond', serif; }
         body { font-family: 'Plus Jakarta Sans', sans-serif; }
         .scroll-smooth { scroll-behavior: smooth; }
+
+        /* Mobile nav slide-down animation */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-slide-down {
+            animation: slideDown 0.2s ease-out forwards;
+        }
+
+        /* Focus visible for keyboard navigation */
+        .focus-visible-ring:focus-visible {
+            outline: none;
+            ring: 2px;
+            ring-color: #d97706;
+            ring-offset: 2px;
+            ring-offset-color: #f5f0eb;
+        }
     </style>
 </head>
 <body class="bg-stone-50 text-stone-900 antialiased selection:bg-amber-100 selection:text-amber-900 overflow-x-hidden">
 
     <!-- 1. Luxury Announcement Bar & Sticky Glass Navbar -->
     <div class="bg-espresso-50 text-stone-900 text-xs sm:text-sm py-2 px-4 text-center font-medium tracking-wide">
-        ‚ú® Livraison GRATUITE 24‚Äì48H PARTOUT AU MAROC ‚Ä¢ PAIEMENT √Ä LA LIVRAISON
+        ? Livraison GRATUITE 24ñ48H PARTOUT AU MAROC ï PAIEMENT ¿ LA LIVRAISON
     </div>
 
     <header class="sticky top-0 z-40 bg-espresso-50/80 backdrop-blur-md border-b border-espresso-200/60 shadow-lg">
-        <div class="max-w-3xl mx-auto px-4 h-16 flex items-center justify-between">
-            <a href="/" class="flex items-center gap-2">
-                    <img src="./logo.png" alt="Bonnets Studio" class="h-9 w-auto object-contain" />
+        <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+            <a href="/" class="flex items-center gap-2 shrink-0 whitespace-nowrap" aria-label="Bonnets Studio - Accueil">
+                    <img src="./logo.png" alt="" class="h-9 w-auto object-contain" aria-hidden="true" />
                     <span class="font-semibold tracking-tight">Bonnets Studio</span>
                 </a>
-            <nav class="flex items-center space-x-4 whitespace-nowrap">
-                <a href="#collection" class="relative text-espresso-700 hover:text-espresso-900 text-xs sm:text-sm font-semibold transition-colors after::after after:absolute after:left-0 after:bottom-[-1px] after:w-0 after:h-0.5 after:bg-amber-600 after:transition-all after:duration-300">La Collection</a>
-                <a href="#savoir-faire" class="relative text-espresso-700 hover:text-espresso-900 text-xs sm:text-sm font-semibold transition-colors after::after after:absolute after:left-0 after:bottom-[-1px] after:w-0 after:h-0.5 after:bg-amber-600 after:transition-all after:duration-300">Savoir-Faire</a>
-                <a href="#lookbook" class="relative text-espresso-700 hover:text-espresso-900 text-xs sm:text-sm font-semibold transition-colors after::after after:absolute after:left-0 after:bottom-[-1px] after:w-0 after:h-0.5 after:bg-amber-600 after:transition-all after:duration-300">Lookbook</a>
-                <a href="#reviews" class="relative text-espresso-700 hover:text-espresso-900 text-xs sm:text-sm font-semibold transition-colors after::after after:absolute after:left-0 after:bottom-[-1px] after:w-0 after:h-0.5 after:bg-amber-600 after:transition-all after:duration-300">Avis Clients</a>
-                <a href="#faq" class="relative text-espresso-700 hover:text-espresso-900 text-xs sm:text-sm font-semibold transition-colors after::after after:absolute after:left-0 after:bottom-[-1px] after:w-0 after:h-0.5 after:bg-amber-600 after:transition-all after:duration-300">FAQ</a>
-                <a href="#gifts" class="relative text-espresso-700 hover:text-amber-600 text-xs sm:text-sm font-semibold transition-colors after::after after:absolute after:left-0 after:bottom-[-1px] after:w-0 after:h-0.5 after:bg-amber-600 after:transition-all after:duration-300 after:scale-125" id="gifts-tab">Gifts Collection</a>
+
+            <!-- Desktop Navigation (hidden on mobile < lg) -->
+            <nav class="hidden lg:flex items-center space-x-6 lg:space-x-8 whitespace-nowrap" aria-label="Navigation principale">
+                <a href="#collection" class="relative text-espresso-700 hover:text-espresso-900 text-sm font-semibold transition-colors after:absolute after:left-0 after:bottom-[-1px] after:w-0 after:h-0.5 after:bg-amber-600 after:transition-all after:duration-300">La Collection</a>
+                <a href="#savoir-faire" class="relative text-espresso-700 hover:text-espresso-900 text-sm font-semibold transition-colors after:absolute after:left-0 after:bottom-[-1px] after:w-0 after:h-0.5 after:bg-amber-600 after:transition-all after:duration-300">Savoir-Faire</a>
+                <a href="#lookbook" class="relative text-espresso-700 hover:text-espresso-900 text-sm font-semibold transition-colors after:absolute after:left-0 after:bottom-[-1px] after:w-0 after:h-0.5 after:bg-amber-600 after:transition-all after:duration-300">Lookbook</a>
+                <a href="#reviews" class="relative text-espresso-700 hover:text-espresso-900 text-sm font-semibold transition-colors after:absolute after:left-0 after:bottom-[-1px] after:w-0 after:h-0.5 after:bg-amber-600 after:transition-all after:duration-300">Avis Clients</a>
+                <a href="#faq" class="relative text-espresso-700 hover:text-espresso-900 text-sm font-semibold transition-colors after:absolute after:left-0 after:bottom-[-1px] after:w-0 after:h-0.5 after:bg-amber-600 after:transition-all after:duration-300">FAQ</a>
+                
             </nav>
-            <a href="#commander" class="bg-espresso-600 hover:bg-espresso-700 text-espresso-50 text-xs sm:text-sm font-semibold px-4 py-2 rounded-full shadow-sm transition-all transform active:scale-95 whitespace-nowrap">Commander ‚Äî 99 DH</a>
+
+            <!-- Desktop CTA -->
+            <a href="#commander" class="hidden lg:inline-flex bg-espresso-600 hover:bg-espresso-700 text-espresso-50 text-sm font-semibold px-5 py-2.5 rounded-full shadow-sm transition-all transform active:scale-95 whitespace-nowrap" id="header-cta-desktop">Commander ó 99 DH</a>
+
+            <!-- Mobile Hamburger Button -->
+            <button
+                type="button"
+                class="lg:hidden flex items-center justify-center p-2 rounded-lg text-espresso-700 hover:bg-espresso-100 hover:text-espresso-900 transition-colors focus:outline-none focus:ring-2 focus:ring-amber-500 focus:ring-offset-2 focus:ring-offset-espresso-50"
+                aria-expanded="false"
+                aria-controls="mobile-nav"
+                aria-label="Ouvrir le menu de navigation"
+                id="hamburger-btn"
+            >
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true" id="hamburger-open">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+                <svg class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true" id="hamburger-close">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
         </div>
+
+        <!-- Mobile Navigation Panel (hidden by default) -->
+        <nav id="mobile-nav" class="lg:hidden hidden bg-espresso-50/95 backdrop-blur-md border-t border-espresso-200/60 px-4 py-4 animate-slide-down" aria-label="Navigation mobile">
+            <div class="flex flex-col space-y-3">
+                <a href="#collection" class="text-espresso-700 hover:text-espresso-900 text-base font-semibold py-2 px-3 rounded-lg hover:bg-espresso-100 transition-colors mobile-nav-link">La Collection</a>
+                <a href="#savoir-faire" class="text-espresso-700 hover:text-espresso-900 text-base font-semibold py-2 px-3 rounded-lg hover:bg-espresso-100 transition-colors mobile-nav-link">Savoir-Faire</a>
+                <a href="#lookbook" class="text-espresso-700 hover:text-espresso-900 text-base font-semibold py-2 px-3 rounded-lg hover:bg-espresso-100 transition-colors mobile-nav-link">Lookbook</a>
+                <a href="#reviews" class="text-espresso-700 hover:text-espresso-900 text-base font-semibold py-2 px-3 rounded-lg hover:bg-espresso-100 transition-colors mobile-nav-link">Avis Clients</a>
+                <a href="#faq" class="text-espresso-700 hover:text-espresso-900 text-base font-semibold py-2 px-3 rounded-lg hover:bg-espresso-100 transition-colors mobile-nav-link">FAQ</a>
+                
+                <a href="#commander" class="bg-espresso-600 hover:bg-espresso-700 text-espresso-50 text-base font-semibold py-3 px-5 rounded-full shadow-sm transition-all transform active:scale-95 text-center whitespace-nowrap mt-2 mobile-nav-link" id="header-cta-mobile">Commander ó 99 DH</a>
+            </div>
+        </nav>
     </header>
 
     <!-- Tab Toggle Container -->
     <div id="tab-toggle-container" class="mt-6 flex items-center space-x-4">
         <button id="Bonnets-tab" class="tab-btn bg-white hover:bg-amber-50 text-stone-700 font-medium px-4 py-2 rounded-full border border-stone-200 focus:outline-none focus:ring-2 focus:ring-amber-500 active:scale-105 transition-all" role="tab" aria-selected="true" aria-controls="Bonnets-view" onClick="switchTab()">Bonnets</button>
-        <button id="gifts-tab-btn" class="tab-btn bg-white hover:bg-amber-100 text-amber-800 font-medium px-4 py-2 rounded-full border border-amber-300 focus:outline-none focus:ring-2 focus:ring-amber-500 active:scale-105 transition-all" role="tab" aria-selected="false" aria-controls="gifts-view" onClick="switchTab('gifts')">Gifts Collection &amp; New Arrivals</button>
+        
     </div>
 
     <!-- 2. Full-Screen Editorial Hero Section -->
@@ -92,12 +150,12 @@
             <div class="flex flex-col md:flex-row items-center justify-between">
                 <div class="w-full md:w-1/2">
                     <div class="flex flex-col items-start">
-                        <p class="text-xs uppercase tracking-wide text-stone-600 font-bold">COLLECTION HIVER ‚Ä¢ CASABLANCA</p>
+                        <p class="text-xs uppercase tracking-wide text-stone-600 font-bold">COLLECTION HIVER ï CASABLANCA</p>
                         <h1 class="text-4xl sm:text-5xl font-bold text-primary text-stone-900 tracking-tight leading-tight font-serif">
-                            L'√âl√©gance de l'Hiver, Douceur Absolue
+                            L'…lÈgance de l'Hiver, Douceur Absolue
                         </h1>
                         <p class="mt-4 text-stone-600 text-lg max-w-2xl">
-                            Nos bonnets en faux-fur ultra-doux et doublure en polaire thermique vous enveloppent avec une chaleur naturelle. Con√ßus pour sublimer votre style hivernal, ils allient luxe et confort sans compromis.
+                            Nos bonnets en faux-fur ultra-doux et doublure en polaire thermique vous enveloppent avec une chaleur naturelle. ConÁus pour sublimer votre style hivernal, ils allient luxe et confort sans compromis.
                         </p>
                         <div class="mt-6 flex items-center space-x-4">
                             <button onclick="scrollToOrderForm()" class="bg-espresso-600 hover:bg-espresso-700 text-espresso-50 text-lg font-semibold py-3 px-8 rounded-full shadow-lg transition-all transform hover:scale-105 focus:outline-none whitespace-nowrap">
@@ -114,11 +172,11 @@
                             </div>
                             <div class="flex items-center">
                                 <div class="w-6 h-6 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-xs font-bold">4.9</div>
-                                <span class="text-sm text-amber-700">Paiement √† la Livraison</span>
+                                <span class="text-sm text-amber-700">Paiement ‡ la Livraison</span>
                             </div>
                             <div class="flex items-center">
                                 <div class="w-6 h-6 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-xs font-bold">4.9</div>
-                                <span class="text-sm text-amber-700">4.9/5 ‚Ä¢ +450 Clientes</span>
+                                <span class="text-sm text-amber-700">4.9/5 ï +450 Clientes</span>
                             </div>
                         </div>
                     </div>
@@ -128,7 +186,7 @@
                         <img src="images/leopard-brun.jpg" alt="Bonnets Studio - Luxury Winter Fashion" class="w-full h-full object-cover">
                         <div class="absolute top-0 right-0 p-8">
                             <div class="bg-espresso-600/80 text-white text-xs font-bold rounded-lg px-3 py-1">
-                                Best-Seller Hiver ‚Ä¢ Stock Limit√©
+                                Best-Seller Hiver ï Stock LimitÈ
                             </div>
                         </div>
                     </div>
@@ -143,16 +201,16 @@
             <div class="w-full h-16 bg-espresso-50">
                 <div class="w-full h-full bg-espresso-50/50 bg-amber-50 bg-amber-200"
                      style="background-size: 200% 100%; background-position: 0 center; animation-move 30s linear infinite;">
-                    <span class="inline-block h-full w-full text-espresso-600 text-xs sm:text-sm font-medium tracking-wide">FOURRURE ULTRA-DOUCE ‚ú¶ DOUBLURE POLAIRE CHAUDE ‚ú¶ LIVRAISON GRATUITE MAROC ‚ú¶ PAIEMENT √Ä LA LIVRAISON ‚ú¶ √âDITION LIMIT√âE</span>
+                    <span class="inline-block h-full w-full text-espresso-600 text-xs sm:text-sm font-medium tracking-wide">FOURRURE ULTRA-DOUCE ? DOUBLURE POLAIRE CHAUDE ? LIVRAISON GRATUITE MAROC ? PAIEMENT ¿ LA LIVRAISON ? …DITION LIMIT…E</span>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 4. "L'Exp√©rience Bonnets Studio" - Craftsmanship & Quality Section -->
+    <!-- 4. "L'ExpÈrience Bonnets Studio" - Craftsmanship & Quality Section -->
     <section id="savoir-faire" class="mt-16" style="scroll-margin-top: 6rem;">
         <div class="max-w-3xl mx-auto px-4 py-16">
-            <h2 class="text-3xl sm:text-4xl font-bold text-stone-900 text-center mb-12">L'Exp√©rience Bonnets Studio</h2>
+            <h2 class="text-3xl sm:text-4xl font-bold text-stone-900 text-center mb-12">L'ExpÈrience Bonnets Studio</h2>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
                 <div class="bg-white rounded-3xl shadow-sm p-8">
                     <div class="flex items-center space-x-3 mb-4">
@@ -160,25 +218,25 @@
                         <h3 class="text-xl font-semibold text-stone-900">Fourrure Dense & Soyeuse</h3>
                     </div>
                     <p class="mt-3 text-stone-600 text-lg">
-                        Notre fourrure est densement tiss√©e et incroyablement douce au toucher. Elle conserve son volume sans √™tre irritante, offrant une sensation de luxe authentique qui se distingue des produits ordinaires.
+                        Notre fourrure est densement tissÈe et incroyablement douce au toucher. Elle conserve son volume sans Ítre irritante, offrant une sensation de luxe authentique qui se distingue des produits ordinaires.
                     </p>
                 </div>
                 <div class="bg-white rounded-3xl shadow-sm p-8">
                     <div class="flex items-center space-x-3 mb-4">
                         <div class="w-8 h-8 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-2xl font-bold">02</div>
-                        <h3 class="text-xl font-semibold text-stone-900">Int√©rieur Polaire Thermique</h3>
+                        <h3 class="text-xl font-semibold text-stone-900">IntÈrieur Polaire Thermique</h3>
                     </div>
                     <p class="mt-3 text-stone-600 text-lg">
-                        L'int√©rieur est enti√®rement doubl√© en polaire thermique de haute qualit√©. Con√ßue pour les matin√©es glaciales et les soir√©es fra√Æches, cette doublure vous garde au chaud tout en restant respirante et l√©g√®re.
+                        L'intÈrieur est entiËrement doublÈ en polaire thermique de haute qualitÈ. ConÁue pour les matinÈes glaciales et les soirÈes fraÓches, cette doublure vous garde au chaud tout en restant respirante et lÈgËre.
                     </p>
                 </div>
                 <div class="bg-white rounded-3xl shadow-sm p-8">
                     <div class="flex items-center space-x-3 mb-4">
                         <div class="w-8 h-8 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-2xl font-bold">03</div>
-                        <h3 class="text-xl font-semibold text-stone-900">Coupe Sculpt√©e Universelle</h3>
+                        <h3 class="text-xl font-semibold text-stone-900">Coupe SculptÈe Universelle</h3>
                     </div>
                     <p class="mt-3 text-stone-600 text-lg">
-                        La coupe est sculpt√©e pour s'adapter naturellement √† la forme de votre t√™te sans aplanir vos cheveux. Elle se porte aussi bien avec un manteau √©l√©gant qu'avec une tenue d√©contract√©e, offrant une polyvalence luxueuse.
+                        La coupe est sculptÈe pour s'adapter naturellement ‡ la forme de votre tÍte sans aplanir vos cheveux. Elle se porte aussi bien avec un manteau ÈlÈgant qu'avec une tenue dÈcontractÈe, offrant une polyvalence luxueuse.
                     </p>
                 </div>
             </div>
@@ -193,7 +251,7 @@
                 <div class="w-full md:w-1/2">
                     <div class="relative bg-white rounded-3xl shadow-xl overflow-hidden h-96 md:h-96">
                         <img id="main-image" src="images/leopard-brun.jpg" alt="Bonnets Studio" class="w-full h-full object-cover transition-all duration-300">
-                        <div class="absolute top-3 left-3 bg-amber-600 text-amber-50 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow">Offre Limit√©e</div>
+                        <div class="absolute top-3 left-3 bg-amber-600 text-amber-50 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow">Offre LimitÈe</div>
                     </div>
                     <div class="grid grid-cols-3 gap-3 mt-6" id="thumbnail-container">
                         <button onclick="changeImage('images/leopard-brun.jpg', 0)" class="thumb-btn relative aspect-square rounded-xl overflow-hidden border-2 border-amber-600 focus:outline-none transition-all">
@@ -217,7 +275,7 @@
                                         <input type="radio" name="pack" value="1" checked class="text-amber-600 focus:ring-amber-500 h-4 w-4">
                                         <div>
                                             <span class="block font-bold text-stone-900 text-sm">1 Bonnet</span>
-                                            <span class="block text-xs text-stone-500">Id√©al pour d√©couvrir</span>
+                                            <span class="block text-xs text-stone-500">IdÈal pour dÈcouvrir</span>
                                         </div>
                                     </div>
                                     <div class="text-right">
@@ -231,14 +289,15 @@
                                         <div>
                                             <div class="flex items-center space-x-2">
                                                 <span class="font-bold text-stone-900 text-sm">Pack 2 Bonnets</span>
-                                                <span class="bg-rose-100 text-rose-800 text-[10px] font-bold px-2 py-0.5 rounded-full">Most Popular</span>
+                                                <span class="bg-rose-100 text-rose-800 text-[10px] font-bold px-2 py-0.5 rounded-full">LE PLUS POPULAIRE</span>
                                             </div>
-                                            <span class="block text-xs text-stone-500">Choisissez 2 couleurs diff√©rentes</span>
+                                            <span class="block text-xs text-stone-500">Choisissez 2 couleurs diffÈrentes</span>
+                                            <span class="block text-xs text-emerald-600 font-semibold">…conomisez 19 DH</span>
                                         </div>
                                     </div>
                                     <div class="text-right">
                                         <div class="text-amber-900 font-extrabold text-lg whitespace-nowrap">179 DH</div>
-                                        <div class="text-stone-400 text-xs line-through whitespace-nowrap">189 DH</div>
+                                        <div class="text-stone-400 text-xs line-through whitespace-nowrap">198 DH</div>
                                     </div>
                                 </label>
                                 <label onclick="setPack(3)" class="pack-card relative flex items-center justify-between p-4 rounded-2xl border-2 border-stone-200 bg-white cursor-pointer transition-all hover:border-amber-600">
@@ -246,20 +305,20 @@
                                         <input type="radio" name="pack" value="3" class="text-amber-600 focus:ring-amber-500 h-4 w-4">
                                         <div>
                                             <span class="font-bold text-stone-900 text-sm">Pack 3 Bonnets</span>
-                                            <span class="bg-rose-100 text-rose-800 text-[10px] font-bold px-2 py-0.5 rounded-full">Meilleure Offre</span>
-                                            <span class="text-xs text-stone-500">√âconomisez 40 DH</span>
+                                            <span class="bg-rose-100 text-rose-800 text-[10px] font-bold px-2 py-0.5 rounded-full">MEILLEURE OFFRE</span>
+                                            <span class="block text-xs text-emerald-600 font-semibold">…conomisez 48 DH</span>
                                         </div>
                                     </div>
                                     <div class="text-right">
                                         <div class="text-amber-900 font-extrabold text-lg whitespace-nowrap">249 DH</div>
-                                        <div class="text-stone-400 text-xs line-through whitespace-nowrap">269 DH</div>
+                                        <div class="text-stone-400 text-xs line-through whitespace-nowrap">297 DH</div>
                                     </div>
                                 </label>
                             </div>
                         </div>
                         <div id="second-color-container" class="hidden pt-3 border-t border-stone-100">
                             <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-2">Choisissez vos 2 couleurs :</label>
-                            <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-2">Couleur du 2√®me bonnet : <span id="selected-second-color-name" class="font-normal text-stone-600">L√©opard Blanc</span></label>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-2">Couleur du 2Ëme bonnet : <span id="selected-second-color-name" class="font-normal text-stone-600">LÈopard Blanc</span></label>
                             <div class="flex space-x-2" id="second-color-selectors">
                                 <button type="button" onclick="selectSecondColor('Brun', 0)" class="sec-color-btn px-2.5 py-1.5 rounded-xl border-2 border-stone-200 hover:border-amber-600 focus:outline-none transition-all min-w-[44px]" style="flex: 1;">Brun</button>
                                 <button type="button" onclick="selectSecondColor('Blanc', 1)" class="sec-color-btn px-2.5 py-1.5 rounded-xl border-2 border-stone-200 hover:border-amber-600 focus:outline-none transition-all min-w-[44px]" style="flex: 1;">Blanc</button>
@@ -268,7 +327,7 @@
                         </div>
                         <div id="third-color-container" class="hidden pt-3 border-t border-stone-100">
                             <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-2">Choisissez vos 3 couleurs :</label>
-                            <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-2">Couleur du 3√®me bonnet : <span id="selected-third-color-name" class="font-normal text-stone-600">L√©opard Blanc</span></label>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-2">Couleur du 3Ëme bonnet : <span id="selected-third-color-name" class="font-normal text-stone-600">LÈopard Blanc</span></label>
                             <div class="flex space-x-2" id="third-color-selectors">
                                 <button type="button" onclick="selectThirdColor('Brun', 0)" class="sec-color-btn px-2.5 py-1.5 rounded-xl border-2 border-stone-200 hover:border-amber-600 focus:outline-none transition-all min-w-[44px]" style="flex: 1;">Brun</button>
                                 <button type="button" onclick="selectThirdColor('Blanc', 1)" class="sec-color-btn px-2.5 py-1.5 rounded-xl border-2 border-stone-200 hover:border-amber-600 focus:outline-none transition-all min-w-[44px]" style="flex: 1;">Blanc</button>
@@ -278,7 +337,7 @@
                     </div>
                     <div class="bg-stone-50 rounded-2xl p-4 sm:p-5 border border-stone-200/60 space-y-2.5">
                         <div class="flex justify-between text-sm text-stone-600">
-                            <span id="summary-product-label">1x Bonnet Fourrure L√©opard (Noir Classique)</span>
+                            <span id="summary-product-label">1x Bonnet Fourrure LÈopard (Noir Classique)</span>
                             <span id="summary-product-price" class="font-semibold text-stone-900">99 DH</span>
                         </div>
                         <div class="flex justify-between text-sm text-stone-600">
@@ -286,30 +345,30 @@
                             <span id="summary-delivery-fee" class="font-semibold text-emerald-600">Gratuit (0 DH)</span>
                         </div>
                         <div class="border-t border-stone-200 pt-2.5 flex justify-between items-center">
-                            <span class="font-bold text-stone-900 text-base">Total √† payer</span>
+                            <span class="font-bold text-stone-900 text-base">Total ‡ payer</span>
                             <span id="summary-total-price" class="font-extrabold text-xl text-amber-900 whitespace-nowrap">99 DH</span>
                         </div>
                     </div>
                     <div id="upsell-checkbox" class="mb-4 pt-4 border-t border-stone-100 hidden">
                         <label class="flex items-center space-x-2">
                             <input type="checkbox" id="add-second-bonnet" class="rounded border-amber-600 focus:ring-amber-500" onchange="toggleUpsell(this)">
-                            <span class="text-sm text-stone-700 whitespace-nowrap">+ Ajouter un 2√®me bonnet pour seulement +80 DH (179 DH total)</span>
+                            <span class="text-sm text-stone-700 whitespace-nowrap">+ Ajouter un 2Ëme bonnet pour seulement +80 DH (179 DH total)</span>
                         </label>
                     </div>
                     <div id="order-trust-bar" class="mb-4 rounded-2xl bg-gradient-to-r from-emerald-50 to-amber-50 border border-emerald-200 p-4 space-y-3">
                         <div class="flex items-center justify-between text-sm">
                             <span class="text-stone-600 font-medium">Mode de paiement</span>
-                            <span class="bg-emerald-100 text-emerald-700 font-bold px-3 py-1 rounded-full text-xs">üí≥ Paiement √† la livraison</span>
+                            <span class="bg-emerald-100 text-emerald-700 font-bold px-3 py-1 rounded-full text-xs">?? Paiement ‡ la livraison</span>
                         </div>
                         <div class="flex items-center justify-between text-sm">
                             <span class="text-stone-600 font-medium">Livraison</span>
-                            <span class="bg-amber-100 text-amber-700 font-bold px-3 py-1 rounded-full text-xs">üöö Livraison GRATUITE (0 DH)</span>
+                            <span class="bg-amber-100 text-amber-700 font-bold px-3 py-1 rounded-full text-xs">?? Livraison GRATUITE (0 DH)</span>
                         </div>
                         <div class="border-t border-emerald-200 pt-2 flex items-center justify-between">
-                            <span class="font-semibold text-stone-900">Total √† payer</span>
+                            <span class="font-semibold text-stone-900">Total ‡ payer</span>
                             <span id="trust-bar-total" class="font-extrabold text-lg text-amber-900 whitespace-nowrap">99 DH</span>
                         </div>
-                        <p class="text-[11px] text-stone-500 text-center leading-tight">‚úÖ Payez uniquement √† la r√©ception ‚Ä¢ üì¶ Ouvrez et v√©rifiez avant de payer ‚Ä¢ üöö Livraison 24h‚Äì48h partout au Maroc</p>
+                        <p class="text-[11px] text-stone-500 text-center leading-tight">? Payez uniquement ‡ la rÈception ï ?? Ouvrez et vÈrifiez avant de payer ï ?? Livraison 24hñ48h partout au Maroc</p>
                     </div>
                     <form id="order-form" onsubmit="handleWhatsAppOrder(event)">
                         <div class="space-y-4 mb-6 pt-4 border-t border-stone-200">
@@ -319,23 +378,23 @@
                                 <input type="text" id="customer-name" name="customer-name" placeholder="Votre nom complet" class="w-full px-4 py-3 rounded-xl border border-stone-200 focus:border-amber-600 focus:ring-2 focus:ring-amber-200 focus:outline-none transition-all" required>
                             </div>
                             <div>
-                                <label for="customer-phone" class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1">T√©l√©phone / WhatsApp *</label>
+                                <label for="customer-phone" class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1">TÈlÈphone / WhatsApp *</label>
                                 <input type="tel" id="customer-phone" name="customer-phone" placeholder="+212 6 XX XX XX XX" class="w-full px-4 py-3 rounded-xl border border-stone-200 focus:border-amber-600 focus:ring-2 focus:ring-amber-200 focus:outline-none transition-all" required>
                             </div>
                             <div>
                                 <label for="customer-city" class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1">Ville *</label>
                                 <select id="customer-city" name="customer-city" class="w-full px-4 py-3 rounded-xl border border-stone-200 focus:border-amber-600 focus:ring-2 focus:ring-amber-200 focus:outline-none transition-all" required>
-                                    <option value="">S√©lectionnez votre ville</option>
+                                    <option value="">SÈlectionnez votre ville</option>
                                     <option value="Casablanca">Casablanca</option>
                                     <option value="Rabat">Rabat</option>
                                     <option value="Marrakech">Marrakech</option>
-                                    <option value="F√®s">F√®s</option>
+                                    <option value="FËs">FËs</option>
                                     <option value="Tanger">Tanger</option>
                                     <option value="Agadir">Agadir</option>
-                                    <option value="Mekn√®s">Mekn√®s</option>
+                                    <option value="MeknËs">MeknËs</option>
                                     <option value="Oujda">Oujda</option>
-                                    <option value="K√©nitra">K√©nitra</option>
-                                    <option value="T√©touan">T√©touan</option>
+                                    <option value="KÈnitra">KÈnitra</option>
+                                    <option value="TÈtouan">TÈtouan</option>
                                     <option value="Autre">Autre ville</option>
                                 </select>
                             </div>
@@ -344,8 +403,8 @@
                                 <input type="text" id="customer-neighborhood" name="customer-neighborhood" placeholder="Ex: Maarif, Gauthier, Centre-ville..." class="w-full px-4 py-3 rounded-xl border border-stone-200 focus:border-amber-600 focus:ring-2 focus:ring-amber-200 focus:outline-none transition-all" required>
                             </div>
                             <div>
-                                <label for="customer-address" class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1">Adresse compl√®te *</label>
-                                <textarea id="customer-address" name="customer-address" rows="2" placeholder="Num√©ro, rue, r√©sidence, √©tage..." class="w-full px-4 py-3 rounded-xl border border-stone-200 focus:border-amber-600 focus:ring-2 focus:ring-amber-200 focus:outline-none transition-all resize-none" required></textarea>
+                                <label for="customer-address" class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1">Adresse complËte *</label>
+                                <textarea id="customer-address" name="customer-address" rows="2" placeholder="NumÈro, rue, rÈsidence, Ètage..." class="w-full px-4 py-3 rounded-xl border border-stone-200 focus:border-amber-600 focus:ring-2 focus:ring-amber-200 focus:outline-none transition-all resize-none" required></textarea>
                             </div>
                         </div>
                         <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 px-6 rounded-2xl shadow-lg shadow-emerald-600/20 flex items-center justify-center space-x-3 transition-all transform active:scale-[0.99]">
@@ -366,10 +425,10 @@
             <h2 class="text-3xl sm:text-4xl font-bold text-stone-900 text-center mb-12">Comment le Porter</h2>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                 <div class="bg-white rounded-3xl shadow-sm overflow-hidden flex flex-col">
-                    <img src="images/leopard-brun.jpg" alt="Chic Urbain ‚Äî Casablanca" class="w-full h-48 object-cover">
+                    <img src="images/leopard-brun.jpg" alt="Chic Urbain ó Casablanca" class="w-full h-48 object-cover">
                     <div class="p-8 flex flex-col flex-grow">
-                        <h3 class="text-xl font-bold text-stone-900 mb-3">Chic Urbain ‚Äî Casablanca</h3>
-                        <p class="text-stone-600 text-sm mb-4">D√©couvrez comment associer notre bonnet l√©opard √† une veste en cuir pour un look urbain sophistiqu√©.</p>
+                        <h3 class="text-xl font-bold text-stone-900 mb-3">Chic Urbain ó Casablanca</h3>
+                        <p class="text-stone-600 text-sm mb-4">DÈcouvrez comment associer notre bonnet lÈopard ‡ une veste en cuir pour un look urbain sophistiquÈ.</p>
                         <button onclick="scrollToOrderForm('Brun')" class="w-full bg-espresso-600 hover:bg-espresso-700 text-espresso-50 text-lg font-semibold py-3 px-7 rounded-full transition-all flex flex-col items-center justify-center text-center leading-tight mt-auto">
                             <span>Commander</span>
                             <span>ce style</span>
@@ -377,10 +436,10 @@
                     </div>
                 </div>
                 <div class="bg-white rounded-3xl shadow-sm overflow-hidden flex flex-col">
-                    <img src="images/leopard-blanc.jpg" alt="√âvasion Hivernale ‚Äî Marrakech & Ifrane" class="w-full h-48 object-cover">
+                    <img src="images/leopard-blanc.jpg" alt="…vasion Hivernale ó Marrakech & Ifrane" class="w-full h-48 object-cover">
                     <div class="p-8 flex flex-col flex-grow">
-                        <h3 class="text-xl font-bold text-stone-900 mb-3">√âvasion Hivernale ‚Äî Marrakech & Ifrane</h3>
-                        <p class="text-stone-600 text-sm mb-4">Profitez de l'√©l√©gance sauvage dans les paysages enchanteurs du Sud marocain.</p>
+                        <h3 class="text-xl font-bold text-stone-900 mb-3">…vasion Hivernale ó Marrakech & Ifrane</h3>
+                        <p class="text-stone-600 text-sm mb-4">Profitez de l'ÈlÈgance sauvage dans les paysages enchanteurs du Sud marocain.</p>
                         <button onclick="scrollToOrderForm('Blanc')" class="w-full bg-espresso-600 hover:bg-espresso-700 text-espresso-50 text-lg font-semibold py-3 px-7 rounded-full transition-all flex flex-col items-center justify-center text-center leading-tight mt-auto">
                             <span>Commander</span>
                             <span>ce style</span>
@@ -405,61 +464,61 @@
     <!-- 7. Verified Moroccan Customer Reviews & Social Proof Wall -->
     <section id="reviews" class="mt-16" style="scroll-margin-top: 6rem;">
         <div class="max-w-3xl mx-auto px-4 py-16">
-            <h2 class="text-3xl sm:text-4xl font-bold text-stone-900 text-center mb-8">4.9 / 5 ‚Ä¢ Avis de nos clientes (COD v√©rifi√©)</h2>
+            <h2 class="text-3xl sm:text-4xl font-bold text-stone-900 text-center mb-8">4.9 / 5 ï Avis de nos clientes (COD vÈrifiÈ)</h2>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                 <div class="bg-amber-50 border border-amber-200 rounded-2xl p-6 shadow-sm">
                     <div class="flex items-center space-x-3 mb-4">
                         <div class="w-8 h-8 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-2xl font-bold">4.9</div>
                         <div>
                             <p class="font-medium text-amber-900">Merci !</p>
-                            <p class="text-xs text-amber-700">"Bonnet magnifique, tr√®s doux et chaud. La livraison √† Casablanca √©tait rapide et j'ai pay√© directement au livreur sans probl√®me."</p>
+                            <p class="text-xs text-amber-700">"Bonnet magnifique, trËs doux et chaud. La livraison ‡ Casablanca Ètait rapide et j'ai payÈ directement au livreur sans problËme."</p>
                         </div>
                     </div>
                     <div class="flex space-x-0.5">
-                        <span class="text-xs font-bold">‚òÖ</span>
-                        <span class="text-xs font-bold">‚òÖ</span>
-                        <span class="text-xs font-bold">‚òÖ</span>
-                        <span class="text-xs font-bold">‚òÖ</span>
-                        <span class="text-xs font-bold">‚òÖ</span>
+                        <span class="text-xs font-bold">?</span>
+                        <span class="text-xs font-bold">?</span>
+                        <span class="text-xs font-bold">?</span>
+                        <span class="text-xs font-bold">?</span>
+                        <span class="text-xs font-bold">?</span>
                     </div>
                     <div class="text-xs text-amber-600 mt-2">Fatima, Casablanca</div>
-                    <div class="text-[10px] text-amber-400">V√©rifi√© acheteur</div>
+                    <div class="text-[10px] text-amber-400">VÈrifiÈ acheteur</div>
                 </div>
                 <div class="bg-amber-50 border border-amber-200 rounded-2xl p-6 shadow-sm">
                     <div class="flex items-center space-x-3 mb-4">
                         <div class="w-8 h-8 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-2xl font-bold">4.9</div>
                         <div>
-                            <p class="font-medium text-amber-900">Cadeau r√©ussi !</p>
-                            <p class="text-xs text-amber-700">"J'ai offert ce bonnet √† ma femme pour notre anniversaire √† Marrakech. Elle l'adore, l'int√©rieur en polaire est tr√®s confortable et la qualit√© est excellente pour le prix."</p>
+                            <p class="font-medium text-amber-900">Cadeau rÈussi !</p>
+                            <p class="text-xs text-amber-700">"J'ai offert ce bonnet ‡ ma femme pour notre anniversaire ‡ Marrakech. Elle l'adore, l'intÈrieur en polaire est trËs confortable et la qualitÈ est excellente pour le prix."</p>
                         </div>
                     </div>
                     <div class="flex space-x-0.5">
-                        <span class="text-xs font-bold">‚òÖ</span>
-                        <span class="text-xs font-bold">‚òÖ</span>
-                        <span class="text-xs font-bold">‚òÖ</span>
-                        <span class="text-xs font-bold">‚òÖ</span>
-                        <span class="text-xs font-bold">‚òÖ</span>
+                        <span class="text-xs font-bold">?</span>
+                        <span class="text-xs font-bold">?</span>
+                        <span class="text-xs font-bold">?</span>
+                        <span class="text-xs font-bold">?</span>
+                        <span class="text-xs font-bold">?</span>
                     </div>
                     <div class="text-xs text-amber-600 mt-2">Aisha, Marrakech</div>
-                    <div class="text-[10px] text-amber-400">V√©rifi√© acheteur</div>
+                    <div class="text-[10px] text-amber-400">VÈrifiÈ acheteur</div>
                 </div>
                 <div class="bg-amber-50 border border-amber-200 rounded-2xl p-6 shadow-sm">
                     <div class="flex items-center space-x-3 mb-4">
                         <div class="w-8 h-8 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-2xl font-bold">4.9</div>
                         <div>
                             <p class="font-medium text-amber-900">Livraison express !</p>
-                            <p class="text-xs text-amber-700">"Command√© le matin, re√ßu le lendemain √† Rabat. Le bonnet correspond exactement √† la photo, la fourrure l√©opard est belle et le paiement √† la livraison m'a beaucoup rassur√©."</p>
+                            <p class="text-xs text-amber-700">"CommandÈ le matin, reÁu le lendemain ‡ Rabat. Le bonnet correspond exactement ‡ la photo, la fourrure lÈopard est belle et le paiement ‡ la livraison m'a beaucoup rassurÈ."</p>
                         </div>
                     </div>
                     <div class="flex space-x-0.5">
-                        <span class="text-xs font-bold">‚òÖ</span>
-                        <span class="text-xs font-bold">‚òÖ</span>
-                        <span class="text-xs font-bold">‚òÖ</span>
-                        <span class="text-xs font-bold">‚òÖ</span>
-                        <span class="text-xs font-bold">‚òÖ</span>
+                        <span class="text-xs font-bold">?</span>
+                        <span class="text-xs font-bold">?</span>
+                        <span class="text-xs font-bold">?</span>
+                        <span class="text-xs font-bold">?</span>
+                        <span class="text-xs font-bold">?</span>
                     </div>
                     <div class="text-xs text-amber-600 mt-2">Omar, Rabat</div>
-                    <div class="text-[10px] text-amber-400">V√©rifi√© acheteur</div>
+                    <div class="text-[10px] text-amber-400">VÈrifiÈ acheteur</div>
                 </div>
             </div>
         </div>
@@ -468,30 +527,30 @@
     <!-- 8. Clean Accordion FAQ & Dark Espresso Brand Footer -->
     <section id="faq" class="mt-16" style="scroll-margin-top: 6rem;">
         <div class="max-w-3xl mx-auto px-4 py-12">
-            <h2 class="text-3xl sm:text-4xl font-bold text-stone-900 text-center mb-8">Questions fr√©quentes</h2>
+            <h2 class="text-3xl sm:text-4xl font-bold text-stone-900 text-center mb-8">Questions frÈquentes</h2>
             <div class="space-y-3" id="faq-container">
                 <details class="group bg-white rounded-2xl border border-stone-200 p-5 shadow-sm open:shadow-md transition-all">
                     <summary class="flex items-center justify-between cursor-pointer font-semibold text-stone-900 list-none">
-                        <span>Le paiement se fait-il vraiment √† la livraison ?</span>
+                        <span>Le paiement se fait-il vraiment ‡ la livraison ?</span>
                         <svg class="w-5 h-5 text-stone-400 group-open:rotate-180 transition-transform duration-200 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
                         </svg>
                     </summary>
                     <div class="mt-3 text-sm text-stone-600 leading-relaxed">
-                        <p>Oui, absolument ! Vous ne payez qu'au moment o√π le livreur vous remet le colis en main propre. Vous pouvez ouvrir le paquet, v√©rifier la qualit√© et la taille avant de r√©gler. C'est notre engagement "Z√©ro risque" pour votre tranquillit√© d'esprit.</p>
+                        <p>Oui, absolument ! Vous ne payez qu'au moment o˘ le livreur vous remet le colis en main propre. Vous pouvez ouvrir le paquet, vÈrifier la qualitÈ et la taille avant de rÈgler. C'est notre engagement "ZÈro risque" pour votre tranquillitÈ d'esprit.</p>
                     </div>
                 </details>
                 <details class="group bg-white rounded-2xl border border-stone-200 p-5 shadow-sm open:shadow-md transition-all">
                     <summary class="flex items-center justify-between cursor-pointer font-semibold text-stone-900 list-none">
-                        <span>Quels sont les d√©lais de livraison ?</span>
+                        <span>Quels sont les dÈlais de livraison ?</span>
                         <svg class="w-5 h-5 text-stone-400 group-open:rotate-180 transition-transform duration-200 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
                         </svg>
                     </summary>
                     <div class="mt-3 text-sm text-stone-600 leading-relaxed">
-                        <p><strong>Partout au Maroc :</strong> 24h‚Äì48h (command√© avant 16h = livr√© le lendemain pour Casablanca).<br>
+                        <p><strong>Partout au Maroc :</strong> 24hñ48h (commandÈ avant 16h = livrÈ le lendemain pour Casablanca).<br>
                         <strong>Livraison GRATUITE</strong> pour toutes les villes.<br>
-                        Vous recevrez un SMS de confirmation avec le cr√©neau de livraison d√®s que votre commande est exp√©di√©e.</p>
+                        Vous recevrez un SMS de confirmation avec le crÈneau de livraison dËs que votre commande est expÈdiÈe.</p>
                     </div>
                 </details>
                 <details class="group bg-white rounded-2xl border border-stone-200 p-5 shadow-sm open:shadow-md transition-all">
@@ -502,18 +561,18 @@
                         </svg>
                     </summary>
                     <div class="mt-3 text-sm text-stone-600 leading-relaxed">
-                        <p>Nos bonnets sont taille unique gr√¢ce √† leur tricot extensible et leur doublure en polaire souple. Ils s'adaptent parfaitement aux tours de t√™te de 54 √† 60 cm (tailles standards adulte). Si vous avez un doute, le Pack 2 ou 3 vous permet d'offrir ou d'√©changer facilement.</p>
+                        <p>Nos bonnets sont taille unique gr‚ce ‡ leur tricot extensible et leur doublure en polaire souple. Ils s'adaptent parfaitement aux tours de tÍte de 54 ‡ 60 cm (tailles standards adulte). Si vous avez un doute, le Pack 2 ou 3 vous permet d'offrir ou d'Èchanger facilement.</p>
                     </div>
                 </details>
                 <details class="group bg-white rounded-2xl border border-stone-200 p-5 shadow-sm open:shadow-md transition-all">
                     <summary class="flex items-center justify-between cursor-pointer font-semibold text-stone-900 list-none">
-                        <span>Puis-je √©changer ou retourner si √ßa ne va pas ?</span>
+                        <span>Puis-je Èchanger ou retourner si Áa ne va pas ?</span>
                         <svg class="w-5 h-5 text-stone-400 group-open:rotate-180 transition-transform duration-200 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
                         </svg>
                     </summary>
                     <div class="mt-3 text-sm text-stone-600 leading-relaxed">
-                        <p>Oui ! Vous avez 14 jours apr√®s r√©ception pour nous contacter via WhatsApp. Si le bonnet ne vous convient pas (taille, couleur, d√©faut), nous organisons un √©change gratuit ou un remboursement selon votre choix. Les frais de retour sont √† notre charge pour les √©changes.</p>
+                        <p>Oui ! Vous avez 14 jours aprËs rÈception pour nous contacter via WhatsApp. Si le bonnet ne vous convient pas (taille, couleur, dÈfaut), nous organisons un Èchange gratuit ou un remboursement selon votre choix. Les frais de retour sont ‡ notre charge pour les Èchanges.</p>
                     </div>
                 </details>
             </div>
@@ -521,77 +580,11 @@
     </section>
 
     <!-- Gifts Collection & New Arrivals Section -->
-    <section id="gifts" class="py-12 md:py-20 lg:py-24">
-        <div class="max-w-3xl mx-auto px-4">
-            <div class="tab-content" id="gifts-content">
-                <div id="Bonnets-view" class="hidden">
-                    <!-- Bonnets content will be shown here -->
-                </div>
-                <div id="gifts-view" class="space-y-8">
-                    <!-- Hello Kitty Plush -->
-                    <div class="gift-card bg-white rounded-2xl border border-stone-200 p-6 shadow-sm hover:border-amber-500 transition-all cursor-pointer">
-                        <div class="gift-image mb-4">
-                            <img src="images/leopard-brun.jpg" alt="Hello Kitty" class="w-full h-48 object-cover rounded-t-xl" onerror="this.src='images/leopard-brun.jpg'">
-                        </div>
-                        <div class="gift-info text-center">
-                            <h3 class="gift-name text-amber-600 font-bold text-lg mb-2">Hello Kitty</h3>
-                            <p class="gift-price text-stone-600 text-xl font-medium whitespace-nowrap">99 DH</p>
-                            <div class="quantity-controls mt-4 flex justify-center space-x-2">
-                                <button class="qty-btn minus text-stone-500 minus sign">-</button>
-                                <input type="number" id="hello-kitty-qty" min="1" max="10" value="1" class="qty-input w-14 border border-stone-300 rounded px-2 py-1 text-center">
-                                <button class="qty-btn plus text-stone-500 plus sign">+</button>
-                            </div>
-                            <button class="gift-order w-full mt-3 bg-amber-600 hover:bg-amber-700 text-amber-50 text-sm font-medium py-2.5 rounded-full transition-all" onclick="orderGift('hello-kitty', 99)">
-                                Commander avec WhatsApp
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Patrick Star Plush -->
-                    <div class="gift-card bg-white rounded-2xl border border-stone-200 p-6 shadow-sm hover:border-amber-500 transition-all cursor-pointer">
-                        <div class="gift-image mb-4">
-                            <img src="images/leopard-brun.jpg" alt="Patrick Star" class="w-full h-48 object-cover rounded-t-xl" onerror="this.src='images/leopard-brun.jpg'">
-                        </div>
-                        <div class="gift-info text-center">
-                            <h3 class="gift-name text-amber-600 font-bold text-lg mb-2">Patrick Star</h3>
-                            <p class="gift-price text-stone-600 text-xl font-medium whitespace-nowrap">149 DH</p>
-                            <div class="quantity-controls mt-4 flex justify-center space-x-2">
-                                <button class="qty-btn minus text-stone-500 minus sign">-</button>
-                                <input type="number" id="patrick-star-qty" min="1" max="10" value="1" class="qty-input w-14 border border-stone-300 rounded px-2 py-1 text-center">
-                                <button class="qty-btn plus text-stone-500 plus sign">+</button>
-                            </div>
-                            <button class="gift-order w-full mt-3 bg-amber-600 hover:bg-amber-700 text-amber-50 text-sm font-medium py-2.5 rounded-full transition-all" onclick="orderGift('patrick-star', 149)">
-                                Commander avec WhatsApp
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Stitch Plush -->
-                    <div class="gift-card bg-white rounded-2xl border border-stone-200 p-6 shadow-sm hover:border-amber-500 transition-all cursor-pointer">
-                        <div class="gift-image mb-4">
-                            <img src="images/leopard-brun.jpg" alt="Stitch" class="w-full h-48 object-cover rounded-t-xl" onerror="this.src='images/leopard-brun.jpg'">
-                        </div>
-                        <div class="gift-info text-center">
-                            <h3 class="gift-name text-amber-600 font-bold text-lg mb-2">Stitch</h3>
-                            <p class="gift-price text-stone-600 text-xl font-medium whitespace-nowrap">119 DH</p>
-                            <div class="quantity-controls mt-4 flex justify-center space-x-2">
-                                <button class="qty-btn minus text-stone-500 minus sign">-</button>
-                                <input type="number" id="stitch-qty" min="1" max="10" value="1" class="qty-input w-14 border border-stone-300 rounded px-2 py-1 text-center">
-                                <button class="qty-btn plus text-stone-500 plus sign">+</button>
-                            </div>
-                            <button class="gift-order w-full mt-3 bg-amber-600 hover:bg-amber-700 text-amber-50 text-sm font-medium py-2.5 rounded-full transition-all" onclick="orderGift('stitch', 119)">
-                                Commander avec WhatsApp
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    
 
     <footer class="max-w-3xl mx-auto px-4 py-8 text-center text-xs text-stone-500 space-y-2">
-        <p>¬© 2026 Bonnet Fourrure L√©opard - Tous droits r√©serv√©s üá≤üá¶</p>
-        <p>Paiement s√©curis√© √† la r√©ception de votre commande</p>
+        <p>© 2026 Bonnet Fourrure LÈopard - Tous droits rÈservÈs ????</p>
+        <p>Paiement sÈcurisÈ ‡ la rÈception de votre commande</p>
     </footer>
 
     <!-- Sticky Bottom Bar (Mobile) -->
@@ -599,7 +592,7 @@
         <div class="bg-amber-50 border-b border-amber-200 px-4 py-2.5 flex items-center justify-between">
             <div class="flex-1">
                 <p id="sticky-pack-info" class="font-semibold text-stone-900 text-sm">1x Bonnet - 99 DH | Total: 99 DH</p>
-                <p id="sticky-shipping-status" class="text-[10px] font-medium mt-0.5 px-2 py-0.5 rounded-full inline-block bg-emerald-100 text-emerald-800">Livraison GRATUITE d√©bloqu√©e !</p>
+                <p id="sticky-shipping-status" class="text-[10px] font-medium mt-0.5 px-2 py-0.5 rounded-full inline-block bg-emerald-100 text-emerald-800">Livraison GRATUITE dÈbloquÈe !</p>
             </div>
         </div>
         <div class="p-4 space-y-2 bg-white">
@@ -617,22 +610,52 @@
 
     <!-- JavaScript Application Logic -->
     <script>
-        // STORE_CONFIG as requested
-        const STORE_CONFIG = {
+        // Centralized BONNET_PRICING config - single source of truth for all pricing and bundle logic
+        const BONNET_PRICING = {
             brand: "Bonnets Studio",
             whatsapp: "212664810468",
-            prices: {
-                pack1: { regular: 129.00, promo: 99.00 },
-                pack2: { regular: 189.00, promo: 169.00 }
-            },
+            packs: [
+                {
+                    id: 1,
+                    name: "1 Bonnet",
+                    description: "IdÈal pour dÈcouvrir",
+                    price: 99,
+                    regularPrice: 129,
+                    badge: null,
+                    savings: 30,
+                    colorCount: 1
+                },
+                {
+                    id: 2,
+                    name: "Pack 2 Bonnets",
+                    description: "Choisissez 2 couleurs diffÈrentes",
+                    price: 179,
+                    regularPrice: 198,
+                    badge: "LE PLUS POPULAIRE",
+                    badgeColor: "rose",
+                    savings: 19,
+                    colorCount: 2
+                },
+                {
+                    id: 3,
+                    name: "Pack 3 Bonnets",
+                    description: "Choisissez 3 couleurs diffÈrentes",
+                    price: 249,
+                    regularPrice: 297,
+                    badge: "MEILLEURE OFFRE",
+                    badgeColor: "rose",
+                    savings: 48,
+                    colorCount: 3
+                }
+            ],
             delivery: {
                 casablanca: 0,
                 other: 0
             },
-            paths: [
-                "images/leopard-brun.jpg",
-                "images/leopard-blanc.jpg",
-                "images/leopard-beige.jpg"
+            images: [
+                { name: "Brun", src: "images/leopard-brun.jpg", alt: "LÈopard Brun" },
+                { name: "Blanc", src: "images/leopard-blanc.jpg", alt: "LÈopard Blanc" },
+                { name: "Beige", src: "images/leopard-beige.jpg", alt: "LÈopard Beige" }
             ],
             colors: [
                 { name: "Noir Classique", code: "noir", display: "Noir Classique", hex: "#1a1a1a" },
@@ -648,16 +671,16 @@
         let selectedSecondColor = "Blanc";
         let selectedThirdColor = "Blanc";
         let upsellActive = false;
-        let selectedMainColor = "Noir Classique"; // Default from new palette
+        let selectedMainColor = "LÈopard Brun"; // Default from BONNET_PRICING images
 
         // Gallery Image Switcher
         function changeImage(src, index) {
             const mainImage = document.getElementById('main-image');
             const colorNames = ['Brun', 'Blanc', 'Beige'];
-            mainImage.onerror = () => { mainImage.src = 'images/leopard-brun.jpg'; };
+            mainImage.onerror = () => { mainImage.src = BONNET_PRICING.images[0].src; };
             mainImage.src = src;
             selectedColor = colorNames[index] || selectedColor;
-            selectedMainColor = `L√©opard ${colorNames[index] || 'Brun'}`;
+            selectedMainColor = `LÈopard ${colorNames[index] || 'Brun'}`;
             // Update thumbnail borders
             const thumbs = document.querySelectorAll('.thumb-btn');
             thumbs.forEach((btn, idx) => {
@@ -684,7 +707,7 @@
         // Color Selection
         function selectColor(colorName, imageSrc, imageIndex) {
             selectedColor = colorName;
-            selectedMainColor = `L√©opard ${colorName}`;
+            selectedMainColor = `LÈopard ${colorName}`;
             changeImage(imageSrc, imageIndex);
 
             // Highlight color buttons
@@ -702,7 +725,7 @@
         // Second Color Selection for Pack 2
         function selectSecondColor(colorName, index) {
             selectedSecondColor = colorName;
-            document.getElementById('selected-second-color-name').textContent = `L√©opard ${colorName}`;
+            document.getElementById('selected-second-color-name').textContent = `LÈopard ${colorName}`;
 
             const buttons = document.querySelectorAll('#second-color-selectors .sec-color-btn');
             buttons.forEach((btn, idx) => {
@@ -720,7 +743,7 @@
         // Third Color Selection for Pack 3
         function selectThirdColor(colorName, index) {
             selectedThirdColor = colorName;
-            document.getElementById('selected-third-color-name').textContent = `L√©opard ${colorName}`;
+            document.getElementById('selected-third-color-name').textContent = `LÈopard ${colorName}`;
 
             const buttons = document.querySelectorAll('#third-color-selectors .sec-color-btn');
             buttons.forEach((btn, idx) => {
@@ -737,6 +760,10 @@
 
         // Pack Selection
         function setPack(packNum) {
+            // Get pack config from centralized BONNET_PRICING
+            const pack = BONNET_PRICING.packs[packNum - 1];
+            if (!pack) return;
+
             // Reset all pack styles first
             const pack1Card = document.querySelector('#pack-options label:nth-child(1)');
             const pack2Card = document.querySelector('#pack-options label:nth-child(2)');
@@ -758,7 +785,7 @@
             secondColorContainer.classList.add('hidden');
             thirdColorContainer.classList.add('hidden');
 
-            // Apply selected pack styling and show appropriate color containers
+            // Apply selected pack styling and show appropriate color containers based on colorCount
             currentPack = packNum;
 
             if (packNum === 1) {
@@ -767,18 +794,17 @@
             } else if (packNum === 2) {
                 pack2Card.className = "pack-card relative flex items-center justify-between p-4 rounded-2xl border-2 border-amber-600 bg-amber-100 cursor-pointer transition-all";
                 pack2Card.querySelector('input').checked = true;
-                secondColorContainer.classList.remove('hidden');
+                if (pack.colorCount >= 2) secondColorContainer.classList.remove('hidden');
             } else {
                 pack3Card.className = "pack-card relative flex items-center justify-between p-4 rounded-2xl border-2 border-amber-600 bg-amber-50/50 cursor-pointer transition-all";
                 pack3Card.querySelector('input').checked = true;
-                secondColorContainer.classList.remove('hidden');
-                thirdColorContainer.classList.remove('hidden');
+                if (pack.colorCount >= 2) secondColorContainer.classList.remove('hidden');
+                if (pack.colorCount >= 3) thirdColorContainer.classList.remove('hidden');
             }
 
             // Sync header CTA price
             const headerCta = document.querySelector('a[href="#commander"]');
-            const packPrice = packNum === 1 ? 99 : packNum === 2 ? 179 : 249;
-            if (headerCta) headerCta.innerHTML = `Commander ‚Äî ${packPrice} DH`;
+            if (headerCta) headerCta.innerHTML = `Commander ó ${pack.price} DH`;
 
             updateSummary();
             updateStickyBottomBar();
@@ -788,19 +814,20 @@
         function updateSummary() {
             const deliveryFee = 0; // Free delivery
 
-            let productPrice = 0;
+            // Get pack config from centralized BONNET_PRICING
+            const pack = BONNET_PRICING.packs[currentPack - 1];
+            if (!pack) return;
+
+            const productPrice = pack.price;
             let productLabel = "";
 
             if (currentPack === 1) {
-                productPrice = 99;
-                productLabel = `1x ${STORE_CONFIG.brand} (${selectedMainColor})`;
+                productLabel = `1x ${BONNET_PRICING.brand} (${selectedMainColor})`;
             } else if (currentPack === 2) {
-                productPrice = 179;
                 productLabel = `Pack 2 Bonnets (${selectedMainColor} + ${selectedSecondColor})`;
             } else {
-                productPrice = 249;
                 const thirdColorEl = document.getElementById('selected-third-color-name');
-                const thirdColor = thirdColorEl ? thirdColorEl.textContent : 'L√©opard Blanc';
+                const thirdColor = thirdColorEl ? thirdColorEl.textContent : 'LÈopard Blanc';
                 productLabel = `Pack 3 Bonnets (${selectedMainColor} + ${selectedSecondColor} + ${thirdColor})`;
             }
 
@@ -854,17 +881,17 @@
                 return;
             }
             if (!phone) {
-                alert('Veuillez entrer votre num√©ro de t√©l√©phone / WhatsApp.');
+                alert('Veuillez entrer votre numÈro de tÈlÈphone / WhatsApp.');
                 document.getElementById('customer-phone').focus();
                 return;
             }
             if (!city) {
-                alert('Veuillez s√©lectionner votre ville.');
+                alert('Veuillez sÈlectionner votre ville.');
                 document.getElementById('customer-city').focus();
                 return;
             }
             if (!address) {
-                alert('Veuillez entrer votre adresse compl√®te.');
+                alert('Veuillez entrer votre adresse complËte.');
                 document.getElementById('customer-address').focus();
                 return;
             }
@@ -879,21 +906,22 @@
                 return;
             }
 
-            let productPrice;
+            // Get pack config from centralized BONNET_PRICING
+            const pack = BONNET_PRICING.packs[currentPack - 1];
+            if (!pack) return;
+
+            const productPrice = pack.price;
             let orderDescription;
             let colorDesc;
 
             if (currentPack === 1) {
-                productPrice = 99;
                 colorDesc = selectedMainColor;
                 orderDescription = `1x Bonnet ${selectedMainColor}`;
             } else if (currentPack === 2) {
-                productPrice = 179;
                 colorDesc = `${selectedMainColor} & ${selectedSecondColor}`;
                 orderDescription = `Pack 2 Bonnets (${selectedMainColor} & ${selectedSecondColor})`;
             } else {
                 const thirdColor = document.getElementById('selected-third-color-name').textContent;
-                productPrice = 249;
                 colorDesc = `${selectedMainColor} & ${selectedSecondColor} & ${thirdColor}`;
                 orderDescription = `Pack 3 Bonnets (${selectedMainColor} & ${selectedSecondColor} & ${thirdColor})`;
             }
@@ -906,8 +934,8 @@
                 city,
                 neighborhood,
                 address: `${neighborhood}, ${address}`,
-                bundle: `Pack ${currentPack}`,
-                colors: `${selectedMainColor}${currentPack >= 2 ? ' & ' + selectedSecondColor : ''}${currentPack === 3 ? ' & ' + document.getElementById('selected-third-color-name').textContent : ''}`,
+                bundle: pack.name,
+                colors: colorDesc,
                 shipping: deliveryFee,
                 total,
                 createdAt: new Date().toISOString()
@@ -924,24 +952,24 @@
                     keepalive: true
                 });
             } catch (error) {
-                // Silently fail ‚Äî WhatsApp order still proceeds
+                // Silently fail ó WhatsApp order still proceeds
                 console.error('Order logging failed:', error);
             }
 
             const message = `Bonjour, je souhaite commander :
-üì¶ *${orderDescription}*
-üí∞ Prix : ${productPrice} DH
-üöö Livraison : ${city} (GRATUIT - 0 DH)
-üí≥ Total : *${total} DH*
-üë§ Nom : ${name}
-üìû T√©l : ${phone}
-üìç Adresse : ${address}
-üèòÔ∏è Quartier/Note : ${neighborhood}, ${city}`;
+?? *${orderDescription}*
+?? Prix : ${productPrice} DH
+?? Livraison : ${city} (GRATUIT - 0 DH)
+?? Total : *${total} DH*
+?? Nom : ${name}
+?? TÈl : ${phone}
+?? Adresse : ${address}
+??? Quartier/Note : ${neighborhood}, ${city}`;
 
             const encodedMessage = encodeURIComponent(message);
-            const whatsappUrl = `https://wa.me/${STORE_CONFIG.whatsapp}?text=${encodedMessage}`;
+            const whatsappUrl = `https://wa.me/${BONNET_PRICING.whatsapp}?text=${encodedMessage}`;
 
-            window.location.href = whatsappUrl;
+            window.open(whatsappUrl, '_blank');
         }
 
         // Update sticky bottom bar visibility and content
@@ -965,37 +993,19 @@
                 bar.classList.add('flex');
             }
 
+            // Get pack config from centralized BONNET_PRICING
+            const pack = BONNET_PRICING.packs[currentPack - 1];
+            if (!pack) return;
+
             // Update pack info
-            let packText = "";
-            let totalPrice = 0;
-            let shippingStatus = "";
-            let shippingClass = "";
-
-            const city = document.getElementById('customer-city').value;
             const deliveryFee = 0; // Free delivery
+            const totalPrice = pack.price + deliveryFee;
 
-            if (currentPack === 1) {
-                totalPrice = 99 + deliveryFee;
-                packText = `1x Bonnet - 99 DH`;
-                shippingStatus = "Livraison GRATUITE d√©bloqu√©e !";
-                shippingClass = "bg-emerald-100 text-emerald-800";
-            } else if (currentPack === 2) {
-                totalPrice = 179 + deliveryFee;
-                packText = `Pack 2 Bonnets - 179 DH`;
-                shippingStatus = "Livraison GRATUITE d√©bloqu√©e !";
-                shippingClass = "bg-emerald-100 text-emerald-800";
-            } else {
-                totalPrice = 249 + deliveryFee;
-                packText = `Pack 3 Bonnets - 249 DH`;
-                shippingStatus = "Livraison GRATUITE d√©bloqu√©e !";
-                shippingClass = "bg-emerald-100 text-emerald-800";
-            }
-
-            document.getElementById('sticky-pack-info').textContent = `${packText} | Total: ${totalPrice} DH`;
+            document.getElementById('sticky-pack-info').textContent = `${pack.name} - ${pack.price} DH | Total: ${totalPrice} DH`;
 
             const shippingEl = document.getElementById('sticky-shipping-status');
-            shippingEl.textContent = shippingStatus;
-            shippingEl.className = `text-[10px] font-medium mt-0.5 px-2 py-0.5 rounded-full inline-block ${shippingClass}`;
+            shippingEl.textContent = "Livraison GRATUITE dÈbloquÈe !";
+            shippingEl.className = `text-[10px] font-medium mt-0.5 px-2 py-0.5 rounded-full inline-block bg-emerald-100 text-emerald-800`;
         }
 
         // Scroll to order form with optional color pre-selection
@@ -1088,23 +1098,100 @@
             const qty = parseInt(qtyInput?.value) || 1;
             const total = price * qty;
 
-            const name = prompt(`Entrez votre nom complet pour commander ${giftName} (Quantit√©: ${qty}):`);
+            const name = prompt(`Entrez votre nom complet pour commander ${giftName} (QuantitÈ: ${qty}):`);
             if (!name) return;
 
-            const phone = prompt(`Entrez votre num√©ro de t√©l√©phone / WhatsApp:`);
+            const phone = prompt(`Entrez votre numÈro de tÈlÈphone / WhatsApp:`);
             if (!phone) return;
 
-            const city = prompt(`S√©lectionnez votre ville:`);
+            const city = prompt(`SÈlectionnez votre ville:`);
             if (!city) return;
 
-            const address = prompt(`Entrez votre adresse compl√®te:`);
+            const address = prompt(`Entrez votre adresse complËte:`);
             if (!address) return;
 
             const neighborhood = prompt(`Entrez votre quartier ou note de livraison:`);
             if (!neighborhood) return;
 
-            const encodedMessage = encodeURIComponent(`Bonjour, je souhaite commander ${giftName} √ó ${qty} : üí∞ Prix : ${price} DH √ó ${qty} = ${total} DH üöö Livraison : ${city} (GRATUIT - 0 DH) üë§ Nom : ${name} üìû T√©l : ${phone} üìç Adresse : ${address} üèòÔ∏è Quartier/Note : ${neighborhood}, ${city}`);
+            const encodedMessage = encodeURIComponent(`Bonjour, je souhaite commander ${giftName} ◊ ${qty} : ?? Prix : ${price} DH ◊ ${qty} = ${total} DH ?? Livraison : ${city} (GRATUIT - 0 DH) ?? Nom : ${name} ?? TÈl : ${phone} ?? Adresse : ${address} ??? Quartier/Note : ${neighborhood}, ${city}`);
 
             const whatsappUrl = `https://wa.me/${STORE_CONFIG.whatsapp}?text=${encodedMessage}`;
             window.open(whatsappUrl, '_blank');
-        }</script>
+        }
+
+        // Mobile hamburger menu functionality
+        (function() {
+            const hamburgerBtn = document.getElementById('hamburger-btn');
+            const mobileNav = document.getElementById('mobile-nav');
+            const hamburgerOpen = document.getElementById('hamburger-open');
+            const hamburgerClose = document.getElementById('hamburger-close');
+            const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+            if (!hamburgerBtn || !mobileNav || !hamburgerOpen || !hamburgerClose) return;
+
+            function openMenu() {
+                mobileNav.classList.remove('hidden');
+                hamburgerBtn.setAttribute('aria-expanded', 'true');
+                hamburgerBtn.setAttribute('aria-label', 'Fermer le menu de navigation');
+                hamburgerOpen.classList.add('hidden');
+                hamburgerClose.classList.remove('hidden');
+                // Prevent body scroll when menu is open
+                document.body.style.overflow = 'hidden';
+                // Focus first link for keyboard navigation
+                setTimeout(() => {
+                    const firstLink = mobileNav.querySelector('a');
+                    if (firstLink) firstLink.focus();
+                }, 50);
+            }
+
+            function closeMenu() {
+                mobileNav.classList.add('hidden');
+                hamburgerBtn.setAttribute('aria-expanded', 'false');
+                hamburgerBtn.setAttribute('aria-label', 'Ouvrir le menu de navigation');
+                hamburgerOpen.classList.remove('hidden');
+                hamburgerClose.classList.add('hidden');
+                // Restore body scroll
+                document.body.style.overflow = '';
+            }
+
+            function toggleMenu() {
+                const isExpanded = hamburgerBtn.getAttribute('aria-expanded') === 'true';
+                if (isExpanded) {
+                    closeMenu();
+                } else {
+                    openMenu();
+                }
+            }
+
+            // Hamburger button click
+            hamburgerBtn.addEventListener('click', toggleMenu);
+
+            // Close menu when clicking a nav link
+            mobileNavLinks.forEach(link => {
+                link.addEventListener('click', closeMenu);
+            });
+
+            // Close menu on Escape key
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && mobileNav.classList.contains('hidden') === false) {
+                    closeMenu();
+                    hamburgerBtn.focus(); // Return focus to hamburger button
+                }
+            });
+
+            // Close menu when clicking outside (on the header area)
+            document.addEventListener('click', (e) => {
+                if (!mobileNav.classList.contains('hidden') &&
+                    !mobileNav.contains(e.target) &&
+                    !hamburgerBtn.contains(e.target)) {
+                    closeMenu();
+                }
+            });
+
+            // Handle window resize - close mobile menu if resized to desktop
+            window.addEventListener('resize', () => {
+                if (window.innerWidth >= 1024 && !mobileNav.classList.contains('hidden')) {
+                    closeMenu();
+                }
+            });
+        })();</script>
