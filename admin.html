@@ -46,7 +46,7 @@
 
             <form id="pin-form" class="space-y-4" novalidate>
                 <div>
-                    <input type="password" id="pin-input" maxlength="6"
+                    <input type="password" id="pin-input" maxlength="128"
                            class="w-full px-4 py-3 rounded-xl border border-stone-600 text-onix text-sm focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent transition-all"
                            placeholder="Entrez le code PIN" autocomplete="off" required>
                     <p id="pin-error" class="text-red-500 text-sm mt-2 hidden" role="alert"></p>
@@ -59,7 +59,6 @@
                 </div>
             </form>
 
-            <p class="text-xs text-subtle text-center mt-4">Code par défaut : <span class="font-medium text-brand">123456</span></p>
         </div>
     </div>
 
@@ -130,114 +129,102 @@
     </div>
 
     <script>
-        // Check login status on load
+        // Admin authentication is maintained by the server's HttpOnly session cookie.
         document.addEventListener('DOMContentLoaded', () => {
-            const pinLogin = document.getElementById('pin-login');
-            const adminDashboard = document.getElementById('admin-dashboard');
             const pinForm = document.getElementById('pin-form');
             const pinInput = document.getElementById('pin-input');
             const pinError = document.getElementById('pin-error');
-            const loginBtn = document.getElementById('login-btn');
-            const loginBtnText = document.getElementById('login-btn-text');
-            const loginBtnLoading = document.getElementById('login-btn-loading');
-            const storedPin = sessionStorage.getItem('admin-pin');
+            const logoutBtn = document.getElementById('logout-btn');
 
-            // If PIN is already stored, verify it with the API
-            if (storedPin) {
-                verifyPinAndLoad(storedPin);
-            } else {
-                // Show login, hide dashboard
-                pinLogin.classList.remove('hidden');
-                adminDashboard.classList.add('hidden');
-            }
+            void initializeAdminSession();
 
-            // Login form submit (handles both button click and Enter key)
-            pinForm.addEventListener('submit', async (e) => {
-                e.preventDefault();
+            pinForm.addEventListener('submit', async (event) => {
+                event.preventDefault();
                 const pin = pinInput.value.trim();
-                if (!pin) return;
-
-                // Clear previous error
-                pinError.classList.add('hidden');
-                pinError.textContent = '';
-
-                // Show loading state
-                loginBtn.disabled = true;
-                loginBtnText.classList.add('hidden');
-                loginBtnLoading.classList.remove('hidden');
-
-                await verifyPinAndLoad(pin);
+                if (pin) await verifyPinAndLoad(pin);
             });
 
-            // Logout
-            document.getElementById('logout-btn').addEventListener('click', () => {
-                sessionStorage.removeItem('admin-pin');
-                pinLogin.classList.remove('hidden');
-                adminDashboard.classList.add('hidden');
-                pinInput.value = '';
+            logoutBtn.addEventListener('click', async () => {
+                try {
+                    await fetch('/api/admin/session', {
+                        method: 'DELETE',
+                        credentials: 'same-origin',
+                        headers: { 'X-Requested-With': 'BonnetsStudioAdmin' }
+                    });
+                } catch (error) {
+                    console.error('Logout failed:', error.message);
+                } finally {
+                    pinInput.value = '';
+                    showAdminLogin();
+                }
             });
 
-            // Clear error on input
             pinInput.addEventListener('input', () => {
                 pinError.classList.add('hidden');
                 pinError.textContent = '';
             });
         });
 
-        // Verify PIN by calling the API, then load dashboard if successful
+        function showAdminLogin(message = '') {
+            document.getElementById('pin-login').classList.remove('hidden');
+            document.getElementById('admin-dashboard').classList.add('hidden');
+            const pinError = document.getElementById('pin-error');
+            pinError.textContent = message;
+            pinError.classList.toggle('hidden', !message);
+        }
+
+        function showAdminDashboard() {
+            document.getElementById('user-display').textContent = 'Connecté';
+            document.getElementById('pin-login').classList.add('hidden');
+            document.getElementById('admin-dashboard').classList.remove('hidden');
+        }
+
+        async function initializeAdminSession() {
+            try {
+                const response = await fetch('/api/admin/session', {
+                    credentials: 'same-origin',
+                    cache: 'no-store'
+                });
+                if (response.ok) {
+                    showAdminDashboard();
+                    await loadOrders();
+                } else {
+                    showAdminLogin();
+                }
+            } catch {
+                showAdminLogin('Service indisponible. Réessayez dans un instant.');
+            }
+        }
+
         async function verifyPinAndLoad(pin) {
-            const pinLogin = document.getElementById('pin-login');
-            const adminDashboard = document.getElementById('admin-dashboard');
-            const userDisplay = document.getElementById('user-display');
             const pinError = document.getElementById('pin-error');
             const loginBtn = document.getElementById('login-btn');
             const loginBtnText = document.getElementById('login-btn-text');
             const loginBtnLoading = document.getElementById('login-btn-loading');
 
+            pinError.classList.add('hidden');
+            pinError.textContent = '';
+            loginBtn.disabled = true;
+            loginBtnText.classList.add('hidden');
+            loginBtnLoading.classList.remove('hidden');
+
             try {
-                // Try /api/orders first (via Netlify redirect), fallback to direct function URL
-                const urls = ['/api/orders', '/.netlify/functions/orders'];
-                let response = null;
-                let data = null;
-                let lastError = null;
-
-                for (const url of urls) {
-                    try {
-                        response = await fetch(url + '?' + Date.now(), {
-                            headers: { 'x-admin-pin': pin }
-                        });
-                        data = await response.json();
-                        if (response.ok && data.success) {
-                            break; // Success
-                        }
-                        lastError = data.error || `HTTP ${response.status}`;
-                    } catch (err) {
-                        lastError = err.message;
-                        continue; // Try next URL
-                    }
+                const response = await fetch('/api/admin/session', {
+                    method: 'POST',
+                    credentials: 'same-origin',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ pin })
+                });
+                const data = await response.json();
+                if (!response.ok || !data.success) {
+                    throw new Error(data.error || 'Code PIN incorrect ou serveur indisponible');
                 }
-
-                if (!response || !response.ok || !data?.success) {
-                    throw new Error(lastError || 'Code PIN incorrect ou serveur indisponible');
-                }
-
-                // PIN verified - store and show dashboard
-                sessionStorage.setItem('admin-pin', pin);
-                userDisplay.textContent = 'Connecté';
-                pinLogin.classList.add('hidden');
-                adminDashboard.classList.remove('hidden');
-
-                // Load orders
+                document.getElementById('pin-input').value = '';
+                showAdminDashboard();
                 await loadOrders();
             } catch (error) {
-                // Show error on login screen
-                pinError.textContent = error.message;
-                pinError.classList.remove('hidden');
-                pinLogin.classList.remove('hidden');
-                adminDashboard.classList.add('hidden');
-                sessionStorage.removeItem('admin-pin');
+                showAdminLogin(error.message);
             } finally {
-                // Reset button state
                 loginBtn.disabled = false;
                 loginBtnText.classList.remove('hidden');
                 loginBtnLoading.classList.add('hidden');
@@ -245,112 +232,109 @@
         }
 
         async function loadOrders(statusFilter = '') {
-            const pin = sessionStorage.getItem('admin-pin');
-            const headers = { 'x-admin-pin': pin || '123456' };
             const search = document.getElementById('search-input').value || '';
-
-            let url = '/api/orders?' + new Date().getTime();
-            if (statusFilter) url += '&status=' + statusFilter;
-            if (search) url += '&q=' + encodeURIComponent(search);
+            const params = new URLSearchParams();
+            if (statusFilter) params.set('status', statusFilter);
+            if (search.trim()) params.set('q', search.trim());
+            const query = params.toString();
 
             try {
-                const response = await fetch(url, { headers });
+                const response = await fetch(`/api/orders${query ? `?${query}` : ''}`, {
+                    credentials: 'same-origin',
+                    cache: 'no-store'
+                });
                 const data = await response.json();
-
-                if (data.success) {
-                    renderOrders(data.orders);
-                    updateSummaryCards(data.orders);
-                } else if (response.status === 403) {
-                    // PIN expired/invalid - force re-login
-                    sessionStorage.removeItem('admin-pin');
-                    document.getElementById('pin-login').classList.remove('hidden');
-                    document.getElementById('admin-dashboard').classList.add('hidden');
+                if (response.status === 401) {
+                    showAdminLogin('Votre session a expiré. Connectez-vous à nouveau.');
+                    return;
                 }
+                if (!response.ok || !data.success || !Array.isArray(data.orders)) {
+                    throw new Error(data.error || 'Impossible de charger les commandes.');
+                }
+                renderOrders(data.orders);
+                updateSummaryCards(data.orders);
             } catch (error) {
-                console.error('Failed to load orders:', error);
+                console.error('Failed to load orders:', error.message);
             }
         }
 
+        function escapeHtml(value) {
+            return String(value ?? '').replace(/[&<>"']/g, character => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            })[character]);
+        }
+
+        const statusClassByValue = {
+            'En attente': 'en-attente',
+            'Confirmée': 'confirmee',
+            'En livraison': 'en-livraison',
+            'Livrée': 'livree',
+            'Annulée': 'annulee'
+        };
+
         function renderOrders(orders) {
             const container = document.getElementById('orders-list');
-
-            if (orders.length === 0) {
-                container.innerHTML = '<p class="text-subtle text-center py-8">Aucune commande trouvée</p>';
+            if (!orders.length) {
+                container.textContent = '';
+                const empty = document.createElement('p');
+                empty.className = 'text-subtle text-center py-8';
+                empty.textContent = 'Aucune commande trouvée';
+                container.appendChild(empty);
                 return;
             }
 
-            container.innerHTML = orders.map(order => `
-                <div class="p-6 rounded-2xl border border-stone-700/50 hover:border-stone-600 transition-all">
-                    <div class="flex justify-between items-start mb-3">
-                        <div>
-                            <div class="font-bold text-brand">#${order.id}</div>
-                            <div class="text-subtle text-sm">${new Date(order.createdAt).toLocaleString()}</div>
-                        </div>
-                        <span class="status-badge ${order.status.toLowerCase().replace(' ', '-')}">
-                            ${order.status}
-                        </span>
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-3 text-sm mb-3">
-                        <div>
-                            <div class="text-stone-400">Nom</div>
-                            <div class="font-medium">${order.name || '—'}</div>
-                        </div>
-                        <div>
-                            <div class="text-stone-400">Téléphone</div>
+            container.innerHTML = orders.map(order => {
+                const id = escapeHtml(order.id);
+                const status = statusClassByValue[order.status] ? order.status : 'En attente';
+                const statusClass = statusClassByValue[status];
+                const phone = String(order.phone || '').replace(/[^+\d]/g, '');
+                const whatsappMessage = encodeURIComponent(`Bonjour ${order.name || ''}, je souhaite passer commande`);
+                const createdAt = new Date(order.createdAt);
+                const displayDate = Number.isNaN(createdAt.getTime()) ? '' : createdAt.toLocaleString('fr-FR');
+                return `
+                    <div class="p-6 rounded-2xl border border-stone-700/50 hover:border-stone-600 transition-all">
+                        <div class="flex justify-between items-start mb-3">
                             <div>
-                                <a href="tel:${order.phone}" class="text-brand hover:underline">${order.phone || '—'}</a>
-                                <a href="https://wa.me/212664810468?text=Bonjour%20${order.name}%2C%20je%20souhaite%20passer%20commande" target="_blank" class="text-amber-400 text-xs ml-2">WhatsApp</a>
+                                <div class="font-bold text-brand">#${id}</div>
+                                <div class="text-subtle text-sm">${escapeHtml(displayDate)}</div>
+                            </div>
+                            <span class="status-badge ${statusClass}">${escapeHtml(status)}</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3 text-sm mb-3">
+                    <div><div class="text-stone-400">Nom</div><div class="font-medium">${escapeHtml(order.name || '—')}</div></div>
+                            <div>
+                                <div class="text-stone-400">Téléphone</div>
+                                <div>
+                                    <a href="tel:${escapeHtml(phone)}" class="text-brand hover:underline">${escapeHtml(order.phone || '—')}</a>
+                                    <a href="https://wa.me/212664810468?text=${whatsappMessage}" target="_blank" rel="noopener noreferrer" class="text-amber-400 text-xs ml-2">WhatsApp</a>
+                                </div>
                             </div>
                         </div>
-                    </div>
+                        <div class="grid grid-cols-2 gap-3 text-sm mb-3">
+                            <div><div class="text-stone-400">Ville</div><div class="font-medium">${escapeHtml(order.city || '—')}</div></div>
+                            <div><div class="text-stone-400">Adresse</div><div>${escapeHtml(order.address || '—')}</div></div>
+                        </div>
+                        <div class="grid grid-cols-3 gap-3 text-sm mb-3">
+                            <div><div class="text-stone-400">Pack</div><div>${escapeHtml(order.bundle || '—')}</div></div>
+                            <div><div class="text-stone-400">Couleurs</div><div>${escapeHtml(order.colors || '—')}</div></div>
+                            <div><div class="text-stone-400">Total</div><div class="font-bold">${escapeHtml(order.total)} DH</div></div>
+                        </div>
+                        <div class="flex gap-2 mt-4">
+                            <select class="status-select flex-1 px-3 py-2 rounded-xl border border-stone-600 text-sm focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent" data-id="${id}">
+                                ${['En attente', 'Confirmée', 'En livraison', 'Livrée', 'Annulée'].map(value =>
+                                    `<option value="${escapeHtml(value)}" ${status === value ? 'selected' : ''}>${escapeHtml(value)}</option>`
+                                ).join('')}
+                            </select>
+                            <button class="delete-btn px-4 py-2 rounded-xl bg-red-600 text-white text-sm hover:bg-red-500 transition-all" data-id="${id}">Supprimer</button>
+                        </div>
+                    </div>`;
+            }).join('');
 
-                    <div class="grid grid-cols-2 gap-3 text-sm mb-3">
-                        <div>
-                            <div class="text-stone-400">Ville</div>
-                            <div class="font-medium">${order.city || '—'}</div>
-                        </div>
-                        <div>
-                            <div class="text-stone-400">Adresse</div>
-                            <div>${order.address || '—'}</div>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-3 gap-3 text-sm mb-3">
-                        <div>
-                            <div class="text-stone-400">Pack</div>
-                            <div>${order.bundle || '—'}</div>
-                        </div>
-                        <div>
-                            <div class="text-stone-400">Couleurs</div>
-                            <div>${order.colors || '—'}</div>
-                        </div>
-                        <div>
-                            <div class="text-stone-400">Total</div>
-                            <div class="font-bold">${order.total} DH</div>
-                        </div>
-                    </div>
-
-                    <div class="flex gap-2 mt-4">
-                        <select class="status-select flex-1 px-3 py-2 rounded-xl border border-stone-600 text-sm focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent" data-id="${order.id}">
-                            <option value="En attente" ${order.status === 'En attente' ? 'selected' : ''}>En attente</option>
-                            <option value="Confirmée" ${order.status === 'Confirmée' ? 'selected' : ''}>Confirmée</option>
-                            <option value="En livraison" ${order.status === 'En livraison' ? 'selected' : ''}>En livraison</option>
-                            <option value="Livrée" ${order.status === 'Livrée' ? 'selected' : ''}>Livrée</option>
-                            <option value="Annulée" ${order.status === 'Annulée' ? 'selected' : ''}>Annulée</option>
-                        </select>
-                        <button class="delete-btn px-4 py-2 rounded-xl bg-red-600 text-white text-sm hover:bg-red-500 transition-all" data-id="${order.id}">Supprimer</button>
-                    </div>
-                </div>
-            `).join('');
-
-            // Add event listeners after rendering
-            document.querySelectorAll('.status-select').forEach(select => {
-                select.addEventListener('change', (e) => updateOrderStatus(e.target.dataset.id, e.target.value));
+            container.querySelectorAll('.status-select').forEach(select => {
+                select.addEventListener('change', event => updateOrderStatus(event.currentTarget.dataset.id, event.currentTarget.value));
             });
-
-            document.querySelectorAll('.delete-btn').forEach(btn => {
-                btn.addEventListener('click', (e) => deleteOrder(e.target.dataset.id));
+            container.querySelectorAll('.delete-btn').forEach(button => {
+                button.addEventListener('click', event => deleteOrder(event.currentTarget.dataset.id));
             });
         }
 
@@ -367,81 +351,85 @@
         }
 
         async function updateOrderStatus(id, newStatus) {
-            const pin = sessionStorage.getItem('admin-pin');
             try {
                 const response = await fetch('/api/orders', {
                     method: 'PATCH',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'x-admin-pin': pin || '123456'
-                    },
+                    credentials: 'same-origin',
+                    headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ id, status: newStatus })
                 });
                 const data = await response.json();
-                if (data.success) {
-                    loadOrders();
-                } else if (response.status === 403) {
-                    sessionStorage.removeItem('admin-pin');
-                    location.reload();
+                if (response.status === 401) {
+                    showAdminLogin('Votre session a expiré. Connectez-vous à nouveau.');
+                } else if (response.ok && data.success) {
+                    await loadOrders();
+                } else {
+                    throw new Error(data.error || 'Impossible de modifier le statut.');
                 }
             } catch (error) {
-                console.error('Failed to update status:', error);
+                console.error('Failed to update status:', error.message);
             }
         }
 
         async function deleteOrder(id) {
             if (!confirm('Êtes-vous sûr de vouloir supprimer cette commande ?')) return;
-
-            const pin = sessionStorage.getItem('admin-pin');
             try {
                 const response = await fetch('/api/orders', {
-                    method: 'PATCH',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'x-admin-pin': pin || '123456'
-                    },
-                    body: JSON.stringify({ id, action: 'delete' })
+                    method: 'DELETE',
+                    credentials: 'same-origin',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ id })
                 });
                 const data = await response.json();
-                if (data.success) {
-                    loadOrders();
-                } else if (response.status === 403) {
-                    sessionStorage.removeItem('admin-pin');
-                    location.reload();
+                if (response.status === 401) {
+                    showAdminLogin('Votre session a expiré. Connectez-vous à nouveau.');
+                } else if (response.ok && data.success) {
+                    await loadOrders();
+                } else {
+                    throw new Error(data.error || 'Impossible de supprimer cette commande.');
                 }
             } catch (error) {
-                console.error('Failed to delete order:', error);
+                console.error('Failed to delete order:', error.message);
             }
         }
 
         document.getElementById('export-csv-btn').addEventListener('click', async () => {
-            const pin = sessionStorage.getItem('admin-pin');
             const search = document.getElementById('search-input').value || '';
             const statusFilter = document.querySelector('.status-tab.active')?.dataset.status || '';
-
-            let url = '/api/orders/export?' + new Date().getTime();
-            if (statusFilter) url += '&status=' + statusFilter;
-            if (search) url += '&q=' + encodeURIComponent(search);
+            const params = new URLSearchParams();
+            if (statusFilter) params.set('status', statusFilter);
+            if (search.trim()) params.set('q', search.trim());
+            const query = params.toString();
 
             try {
-                const response = await fetch(url, {
-                    headers: { 'x-admin-pin': pin || '123456' }
+                const response = await fetch(`/api/orders/export${query ? `?${query}` : ''}`, {
+                    credentials: 'same-origin',
+                    cache: 'no-store'
                 });
-                if (response.status === 403) {
-                    sessionStorage.removeItem('admin-pin');
-                    location.reload();
+                if (response.status === 401) {
+                    showAdminLogin('Votre session a expiré. Connectez-vous à nouveau.');
                     return;
                 }
+                if (!response.ok) throw new Error('Impossible de télécharger le fichier CSV.');
                 const blob = await response.blob();
-                const url = window.URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = 'bonnets-orders-' + new Date().toISOString().split('T')[0] + '.csv';
-                a.click();
-                window.URL.revokeObjectURL(url);
+                const objectUrl = window.URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = objectUrl;
+                link.download = `bonnets-orders-${new Date().toISOString().slice(0, 10)}.csv`;
+                link.click();
+                window.URL.revokeObjectURL(objectUrl);
             } catch (error) {
-                console.error('Export failed:', error);
+                console.error('Export failed:', error.message);
             }
+        });
+
+        let searchDebounce;
+        document.getElementById('search-input').addEventListener('input', () => {
+            clearTimeout(searchDebounce);
+            searchDebounce = setTimeout(() => {
+                const activeStatus = document.querySelector('.status-tab.active')?.dataset.status || '';
+                void loadOrders(activeStatus);
+            }, 250);
         });
 
         // Status tab active state

@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "echo 'Development server'",
-    "build": "echo 'Build complete'"
+    "build": "echo 'Build complete'",
+    "test": "node --test"
   },
   "dependencies": {
     "@netlify/blobs": "^2.0.0"
